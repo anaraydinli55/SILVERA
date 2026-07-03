@@ -293,7 +293,7 @@ export const products = [
              '/images/iki-barmaq-uzuk-alt6.jpeg',
              '/images/iki-barmaq-uzuk-alt7.jpeg',
              '/images/iki-barmaq-uzuk-alt8.jpeg',
-            '/images/iki-barmaq-uzuk-alt9.jpeg'],
+            '/images/iki-barmaq-uzuk-alt9.jpg'],
     isNewArrival: true,
     isBestSeller: false,
   },

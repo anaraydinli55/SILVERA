@@ -362,7 +362,7 @@ export const products = [
              '/images/ulduz-multidashli-kolye-alt2.jpeg',
              '/images/ulduz-multidashli-kolye-alt11.jpeg',
              '/images/ulduz-multidashli-kolye-alt3.jpeg',
-             '/images/ulduz-multidashli-kolye-alt12.jpeg',
+             '/images/ulduz-multidashli-kolye-alt12.jpg',
              '/images/ulduz-multidashli-kolye-alt4.jpeg',
              '/images/ulduz-multidashli-kolye-alt13.jpeg',
              '/images/ulduz-multidashli-kolye-alt5.jpeg',

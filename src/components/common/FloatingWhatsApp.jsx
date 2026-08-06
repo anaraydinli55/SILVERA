@@ -15,7 +15,7 @@ const FloatingWhatsApp = () => {
       href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-accent-gold text-primary-bg shadow-lg cursor-pointer"
+      className="fixed bottom-20 md:bottom-8 right-6 z-40 p-4 rounded-full shadow-lg transition-transform hover:scale-110 flex items-center justify-center bg-[#E1E4E6] text-[#131110]"
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 1 }}
@@ -23,8 +23,9 @@ const FloatingWhatsApp = () => {
       whileTap={{ scale: 0.9 }}
       aria-label="Contact us on WhatsApp"
     >
-      <MessageSquare size={32} />
-    </motion.a>
+      {/* Əgər Lucide ikonu istifadə edirsinizsə (rəngini düyməyə uyğun olaraq tünd edirik) */}
+      <MessageSquare size={24} className="text-[#131110]" />
+    </a>
   );
 };
 

@@ -1,9 +1,9 @@
 // src/pages/TermsAndConditionsPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion'; // motion əlavə olundu
 import { Scale, CreditCard, Truck, RefreshCw } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
-import AnimatedSection from '../components/common/AnimatedSection';
 
 const TermsAndConditionsPage = () => {
   const { t } = useTranslation();
@@ -16,7 +16,13 @@ const TermsAndConditionsPage = () => {
           subtitle={t('terms_page.subtitle', 'Silvera-dan alış-veriş etməzdən əvvəl istifadə şərtlərimizlə tanış olun')} 
         />
 
-        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+        {/* Dəyişiklik: AnimatedSection yerinə dərhal açılan motion.div istifadə olundu */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg"
+        >
           
           {/* Müqavilənin Şərtləri */}
           <div className="flex items-start space-x-4">
@@ -63,7 +69,7 @@ const TermsAndConditionsPage = () => {
 
           <hr className="border-secondary-bg/50" />
 
-          {/* Geri Qaytarma və Dəyişdirilmə (Yeni Formata Uyğunlaşdırıldı) */}
+          {/* Geri Qaytarma və Dəyişdirilmə */}
           <div className="flex items-start space-x-4">
             <RefreshCw className="text-accent-gold mt-1 shrink-0" size={24} />
             <div>
@@ -75,12 +81,12 @@ const TermsAndConditionsPage = () => {
                 <strong className="font-bold text-text-light uppercase tracking-wide">
                   İSTİFADƏ OLUNMAMIŞ
                 </strong>{" "}
-                və orijinal qablaşdırmasında olmaq şərtilə dəyişdirə və ya geri qaytara bilərlər.
+                və orijinal qablaşdırmasında olmaq şərtilə dəyişdirə və ya geri qaytara bilərlərcə.
               </p>
             </div>
           </div>
 
-        </AnimatedSection>
+        </motion.div>
       </div>
     </div>
   );

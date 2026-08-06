@@ -9,15 +9,13 @@ import Button from '../components/common/Button';
 import ProductCard from '../components/common/ProductCard';
 import RatingStars from '../components/ui/RatingStars';
 
-import { products, collections, getBestSellers, getNewArrivals } from '../data/products'; // Assuming collections data moved to products.js for simplicity
+import { products, collections, getBestSellers, getNewArrivals } from '../data/products';
 import { testimonials } from '../data/testimonials';
 
-// Mock images - ensure these exist in public/images/
 const heroDesktop = '/images/hero-desktop.jpg';
 const heroMobile = '/images/hero-mobile.jpg';
 const brandStoryImage = '/images/brand-story.jpg';
 const trustQualityImage = '/images/trust-quality.jpg';
-
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -62,14 +60,21 @@ const HomePage = () => {
           animate="visible"
           variants={heroVariants}
         >
-          <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-heading mb-6 leading-tight drop-shadow-lg">
+          {/* Slogan - Rəng qızılı (text-accent-gold) olaraq yeniləndi */}
+          <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-heading text-accent-gold mb-6 leading-tight drop-shadow-lg">
             {t('hero_section.title')}
           </motion.h1>
           <motion.p variants={itemVariants} className="text-xl md:text-2xl font-body mb-8 drop-shadow-md">
             {t('hero_section.subtitle')}
           </motion.p>
           <motion.div variants={itemVariants}>
-            <Button variant="primary" as={Link} to="/collections" className="px-10 py-4 text-lg">
+            {/* Düymə - Arxa plan gümüşü, mətn tünd rəng edildi */}
+            <Button 
+              variant="primary" 
+              as={Link} 
+              to="/collections" 
+              className="px-10 py-4 text-lg !bg-[#E1E4E6] !text-[#131110] hover:!bg-[#C9CCCE]"
+            >
               {t('hero_section.shop_now')}
             </Button>
           </motion.div>
@@ -182,7 +187,7 @@ const HomePage = () => {
         </div>
       </AnimatedSection>
 
-      {/* 6. Product Showcase section (using a more editorial layout) */}
+      {/* 6. Product Showcase section */}
       <AnimatedSection className="py-20 bg-primary-bg">
         <div className="container mx-auto px-4">
           <SectionHeading title={t('product_showcase.title')} subtitle={t('product_showcase.subtitle')} />
@@ -317,7 +322,6 @@ const HomePage = () => {
           </motion.div>
         </div>
       </AnimatedSection>
-
 
       {/* 9. Newsletter subscription section */}
       <AnimatedSection className="py-20 bg-primary-bg text-center">

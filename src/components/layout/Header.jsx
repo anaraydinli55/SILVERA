@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +32,7 @@ const Header = () => {
 
   return (
     <>
-      {/* 1. Header Hissəsi (Yalnız başlıq elementlərini saxlayırıq) */}
+      {/* 1. HEADER (Yuxarıdakı sabit naviqasiya paneli) */}
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -46,7 +45,7 @@ const Header = () => {
             SILVERA
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation (Böyük ekranlar üçün) */}
           <nav className="hidden lg:flex flex-grow justify-center">
             <ul className="flex space-x-8">
               {navItems.map((item) => (
@@ -82,7 +81,7 @@ const Header = () => {
             <LanguageSwitcher />
           </div>
 
-          {/* Mobile Menu Toggle & Icons */}
+          {/* Mobile Menu Toggle & Icons (Mobil cihazlar üçün) */}
           <div className="flex lg:hidden items-center space-x-4">
             <Link to="/search" className="text-text-light hover:text-accent-gold transition-colors duration-300">
               <Search size={20} aria-label={t('header.search')} />
@@ -101,7 +100,7 @@ const Header = () => {
         </div>
       </motion.header>
 
-      {/* 2. Mobil Menyu Overlay (Header-in tamamilə xaricinə çıxarıldı) */}
+      {/* 2. MOBİL MENYU OVERLAY (Header-in tamamilə xaricinə çıxarılmış müstəqil hissə) */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -109,8 +108,21 @@ const Header = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            /* bg-[#131110] qatı tünd qəhvəyi/qara arxa plan təyin edir və z-index 50 (header ilə eyni və ya üstü) təyin edilib */
-            className="fixed inset-0 bg-[#131110] z-50 flex flex-col pt-24 px-8 lg:hidden"
+            className="lg:hidden flex flex-col"
+            /* 100% şaffaf olmayan tam qatı fon yaratmaq üçün birbaşa inline style istifadə edirik */
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              backgroundColor: '#131110', // Sizin saytın dizaynına uyğun tünd arxa plan
+              zIndex: 99999, // Bütün digər elementlərin üzərində göstərilməsi üçün çox yüksək z-index
+              paddingTop: '6rem',
+              paddingLeft: '2rem',
+              paddingRight: '2rem',
+              boxSizing: 'border-box'
+            }}
           >
             <nav className="flex flex-col space-y-6 mt-8">
               {navItems.map((item) => (

@@ -1,101 +1,94 @@
+// src/pages/ShippingReturnsPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-
+import { Truck, RotateCcw, PackageCheck, HelpCircle } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
 import AnimatedSection from '../components/common/AnimatedSection';
 
 const ShippingReturnsPage = () => {
   const { t } = useTranslation();
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-  };
-
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-24 pb-12 text-text-light font-body">
       <div className="container mx-auto px-4 max-w-4xl">
-        <SectionHeading title={t('footer.shipping_returns')} subtitle={t('common.delivery_info')} /> {/* Add common.delivery_info */}
+        <SectionHeading 
+          title={t('shipping_returns_page.title', 'Çatdırılma və Geri Qaytarma')} 
+          subtitle={t('shipping_returns_page.subtitle', 'Sifarişlərinizin çatdırılması və qaytarılması qaydaları ilə tanış olun')} 
+        />
 
-        <AnimatedSection
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.2 } }
-          }}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="text-text-muted leading-relaxed space-y-8 mt-12"
-        >
-          {/* Shipping Policy */}
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('shipping_returns.shipping_title', 'Shipping Policy')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.shipping_intro')} {/* Add to translation files */}
-          </motion.p>
+        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+          
+          {/* Çatdırılma Qaydaları */}
+          <div className="flex items-start space-x-4">
+            <Truck className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                1. Çatdırılma Şərtləri və Müddətləri
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm mb-3">
+                Silvera olaraq sifarişlərinizin sizə ən qısa müddətdə və təhlükəsiz şəkildə çatdırılmasını təmin edirik:
+              </p>
+              <ul className="list-disc list-inside text-text-muted text-sm space-y-2 pl-2">
+                <li><strong className="text-text-light">Bakı daxilində çatdırılma:</strong> Sifarişiniz təsdiqləndikdən sonra 1-2 iş günü ərzində kuryer vasitəsilə birbaşa ünvanınıza çatdırılır.</li>
+                <li><strong className="text-text-light">Bölgələrə çatdırılma:</strong> Azərbaycanın digər şəhər və rayonlarına poçt və ya xüsusi karqo xidmətləri vasitəsilə 3-5 iş günü ərzində çatdırılma təmin olunur.</li>
+              </ul>
+            </div>
+          </div>
 
-          <motion.h4 variants={textVariants} className="text-2xl font-heading text-accent-gold mt-6 mb-3">
-            {t('shipping_returns.processing_time_title', 'Order Processing Time')}
-          </motion.h4>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.processing_time_content')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h4 variants={textVariants} className="text-2xl font-heading text-accent-gold mt-6 mb-3">
-            {t('shipping_returns.shipping_methods_title', 'Shipping Methods & Delivery Times')}
-          </motion.h4>
-          <motion.ul variants={textVariants} className="list-disc list-inside space-y-2 ml-4">
-            <motion.li variants={textVariants}>
-              <span className="font-bold text-text-light">{t('shipping_returns.standard_shipping', 'Standard Shipping:')}</span> {t('shipping_returns.standard_shipping_details', 'Estimated 5-10 business days.')}
-            </motion.li>
-            <motion.li variants={textVariants}>
-              <span className="font-bold text-text-light">{t('shipping_returns.express_shipping', 'Express Shipping:')}</span> {t('shipping_returns.express_shipping_details', 'Estimated 2-4 business days.')}
-            </motion.li>
-            <motion.li variants={textVariants}>
-              <span className="font-bold text-text-light">{t('shipping_returns.international_shipping', 'International Shipping:')}</span> {t('shipping_returns.international_shipping_details', 'Times vary by destination, typically 7-21 business days.')}
-            </motion.li>
-          </motion.ul>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.shipping_note_1')}
-          </motion.p>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.shipping_note_2')}
-          </motion.p>
+          {/* Geri Qaytarma Qaydaları */}
+          <div className="flex items-start space-x-4">
+            <RotateCcw className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                2. Geri Qaytarma və Dəyişdirilmə Şərtləri
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm mb-3">
+                Müştərilərimizin məmnuniyyəti bizim üçün ən vacib amildir. Aldığınız məhsulda hər hansı bir istehsal qüsuru olduqda və ya ölçüsü uyğun gəlmədikdə, onu dəyişdirə və ya qaytara bilərsiniz:
+              </p>
+              <ul className="list-disc list-inside text-text-muted text-sm space-y-2 pl-2 mb-3">
+                <li>Məhsulu təslim aldığınız tarixdən etibarən <strong className="text-text-light">14 gün ərzində</strong> dəyişdirmə və ya geri qaytarma tələbi ilə müraciət edə bilərsiniz.</li>
+                <li>Dəyişdirilməsi və ya geri qaytarılması istənilən məhsul mütləq <strong className="font-bold text-text-light uppercase tracking-wide">İSTİFADƏ OLUNMAMIŞ</strong> və orijinal qablaşdırmasında (qutusu, etiketi və varsa sənədləri ilə birlikdə) olmalıdır.</li>
+              </ul>
+            </div>
+          </div>
 
-          {/* Returns Policy */}
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('shipping_returns.returns_title', 'Returns Policy')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.returns_intro')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h4 variants={textVariants} className="text-2xl font-heading text-accent-gold mt-6 mb-3">
-            {t('shipping_returns.eligibility_title', 'Eligibility for Returns')}
-          </motion.h4>
-          <motion.ul variants={textVariants} className="list-disc list-inside space-y-2 ml-4">
-            <motion.li variants={textVariants}>{t('shipping_returns.eligibility_item_1', 'Items must be returned within 14 days of receipt.')}</motion.li>
-            <motion.li variants={textVariants}>{t('shipping_returns.eligibility_item_2', 'Items must be unused, unworn, and in their original packaging.')}</motion.li>
-            <motion.li variants={textVariants}>{t('shipping_returns.eligibility_item_3', 'Custom or engraved items are non-returnable.')}</motion.li>
-          </motion.ul>
+          {/* Qaytarılma Mərhələləri */}
+          <div className="flex items-start space-x-4">
+            <PackageCheck className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                3. Qaytarma və Dəyişdirilmə Prosesi
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm mb-3">
+                Qaytarma və ya dəyişdirilmə prosesini başlamaq üçün olduqca sadə addımları izləməlisiniz:
+              </p>
+              <ol className="list-decimal list-inside text-text-muted text-sm space-y-2 pl-2">
+                <li>Saytımızdakı WhatsApp xətti və ya əlaqə bölməsi vasitəsilə sifariş nömrənizi qeyd edərək bizimlə əlaqə saxlayın.</li>
+                <li>Məhsulu müştəri xidmətlərimizin sizə bildirdiyi ünvana təhvil verin və ya karqo/poçt vasitəsilə göndərin.</li>
+                <li>Məhsul bizim tərəfimizdən yoxlanıldıqdan sonra (istifadə olunmadığı təsdiqləndikdə) 3-5 iş günü ərzində ödənişiniz kartınıza geri qaytarılacaq və ya yeni məhsul çatdırılacaqdır.</li>
+              </ol>
+            </div>
+          </div>
 
-          <motion.h4 variants={textVariants} className="text-2xl font-heading text-accent-gold mt-6 mb-3">
-            {t('shipping_returns.how_to_return_title', 'How to Initiate a Return')}
-          </motion.h4>
-          <motion.ol variants={textVariants} className="list-decimal list-inside space-y-2 ml-4">
-            <motion.li variants={textVariants}>{t('shipping_returns.return_step_1', 'Contact our customer service team at info@silvera.com to request a return authorization.')}</motion.li>
-            <motion.li variants={textVariants}>{t('shipping_returns.return_step_2', 'Package your item securely in its original packaging.')}</motion.li>
-            <motion.li variants={textVariants}>{t('shipping_returns.return_step_3', 'Ship the item to the address provided by our customer service.')}</motion.li>
-          </motion.ol>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h4 variants={textVariants} className="text-2xl font-heading text-accent-gold mt-6 mb-3">
-            {t('shipping_returns.refunds_title', 'Refunds')}
-          </motion.h4>
-          <motion.p variants={textVariants}>
-            {t('shipping_returns.refunds_content')}
-          </motion.p>
+          {/* Dəstək */}
+          <div className="flex items-start space-x-4">
+            <HelpCircle className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                4. Suallarınız Var?
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Çatdırılma, qaytarılma və ya dəyişdirilmə ilə bağlı hər hansı bir sualınız yaranarsa, bizimlə <strong className="text-accent-gold">info@silvera.com</strong> e-poçt ünvanı və ya WhatsApp dəstək xəttimiz vasitəsilə əlaqə saxlamaqdan çəkinməyin. Müştəri xidmətlərimiz sizə kömək etməkdən məmnun olacaqdır.
+              </p>
+            </div>
+          </div>
+
         </AnimatedSection>
       </div>
     </div>

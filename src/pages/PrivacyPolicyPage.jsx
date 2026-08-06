@@ -1,96 +1,86 @@
+// src/pages/PrivacyPolicyPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-
+import { ShieldCheck, FileText, Lock, Globe } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
 import AnimatedSection from '../components/common/AnimatedSection';
 
 const PrivacyPolicyPage = () => {
   const { t } = useTranslation();
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-  };
-
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-24 pb-12 text-text-light font-body">
       <div className="container mx-auto px-4 max-w-4xl">
-        <SectionHeading title={t('footer.privacy_policy')} subtitle={t('common.information')} /> {/* Add common.information */}
+        <SectionHeading 
+          title={t('privacy_page.title', 'Məxfilik Siyasəti')} 
+          subtitle={t('privacy_page.subtitle', 'Sizin fərdi məlumatlarınızın təhlükəsizliyi bizim üçün prioritetdir')} 
+        />
 
-        <AnimatedSection
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.2 } }
-          }}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="text-text-muted leading-relaxed space-y-8 mt-12"
-        >
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.intro_paragraph_1')} {/* Add to translation files */}
-          </motion.p>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.intro_paragraph_2')}
-          </motion.p>
+        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+          
+          {/* Giriş */}
+          <div className="flex items-start space-x-4">
+            <ShieldCheck className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                1. Giriş
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Silvera olaraq fərdi məlumatlarınızın məxfiliyinə və qorunmasına böyük hörmətlə yanaşırıq. Bu Məxfilik Siyasəti, saytımızdan istifadə edərkən topladığımız, istifadə etdiyimiz və qoruduğumuz məlumatların qaydalarını tənzimləyir.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_1_title', 'Information We Collect')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_1_content_1')}
-          </motion.p>
-          <motion.ul variants={textVariants} className="list-disc list-inside space-y-2 ml-4">
-            <motion.li variants={textVariants}>{t('privacy_policy.list_1_item_1', 'Personal Identification Information (Name, Email Address, Phone Number, Shipping Address)')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_1_item_2', 'Payment Information (Encrypted and securely processed by third-party payment gateways)')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_1_item_3', 'Browsing Data (IP address, browser type, pages visited, time spent on site)')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_1_item_4', 'Communication Data (Emails, chat records with customer service)')}</motion.li>
-          </motion.ul>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_2_title', 'How We Use Your Information')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_2_content_1')}
-          </motion.p>
-          <motion.ul variants={textVariants} className="list-disc list-inside space-y-2 ml-4">
-            <motion.li variants={textVariants}>{t('privacy_policy.list_2_item_1', 'To Process Transactions and Deliver Products')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_2_item_2', 'To Improve Our Website and Services')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_2_item_3', 'To Send Periodic Emails (Newsletters, Order Updates)')}</motion.li>
-            <motion.li variants={textVariants}>{t('privacy_policy.list_2_item_4', 'For Customer Service and Support')}</motion.li>
-          </motion.ul>
+          {/* Toplanılan Məlumatlar */}
+          <div className="flex items-start space-x-4">
+            <FileText className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                2. Toplanılan Məlumatlar
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Sifariş yerləşdirərkən, qeydiyyatdan keçərkən və ya bizimlə əlaqə saxlayarkən aşağıdakı fərdi məlumatları toplayırıq:
+              </p>
+              <ul className="list-disc list-inside text-text-muted text-sm mt-3 space-y-1 pl-2">
+                <li>Ad, soyad və əlaqə məlumatları (telefon, e-poçt)</li>
+                <li>Çatdırılma və faktura ünvanı</li>
+                <li>Ödəniş məlumatları (onlayn ödənişlər tam təhlükəsiz bank vasitəsilə icra olunur və saytımızda qətiyyən saxlanılmır)</li>
+              </ul>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_3_title', 'Sharing Your Personal Information')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_3_content_1')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_4_title', 'Data Security')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_4_content_1')}
-          </motion.p>
+          {/* Təhlükəsizlik */}
+          <div className="flex items-start space-x-4">
+            <Lock className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                3. Məlumatların Təhlükəsizliyi
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Fərdi məlumatlarınızı icazəsiz daxilolmalardan, itkilərdən və ya sui-istifadə hallardan qorumaq üçün ən müasir texniki və inzibati tədbirləri tətbiq edirik. Fərdi məlumatlarınız heç bir halda üçüncü tərəflərə ötürülmür və satılmır.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_5_title', 'Your Rights')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_5_content_1')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('privacy_policy.section_6_title', 'Changes to This Privacy Policy')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('privacy_policy.section_6_content_1')}
-          </motion.p>
-          <motion.p variants={textVariants} className="text-right text-sm italic">
-            {t('privacy_policy.last_updated', 'Last updated: 15 April 2024')}
-          </motion.p>
+          {/* Kuki faylları */}
+          <div className="flex items-start space-x-4">
+            <Globe className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                4. Kuki (Cookie) Faylları
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                İstifadəçi təcrübənizi təkmilləşdirmək, saytımızın fəaliyyətini analiz etmək və sizə daha uyğun təkliflər təqdim etmək məqsədilə kuki (cookie) fayllarından istifadə edirik. Brauzerinizin tənzimləmələrindən kuki fayllarını söndürə bilərsiniz.
+              </p>
+            </div>
+          </div>
+
         </AnimatedSection>
       </div>
     </div>

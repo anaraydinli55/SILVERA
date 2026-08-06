@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Layout from './components/layout/Layout';
@@ -13,11 +12,17 @@ import CheckoutPage from './pages/CheckoutPage';
 import NotFoundPage from './pages/NotFoundPage';
 import FloatingWhatsApp from './components/common/FloatingWhatsApp';
 
+// YENİ ƏLAVƏ: Səhifələrin hər keçiddə yuxarıdan açılması üçün ScrollToTop komponentini bura idxal edirik
+import ScrollToTop from './components/common/ScrollToTop';
+
 function App() {
   const { i18n } = useTranslation();
 
   return (
     <>
+      {/* YENİ ƏLAVƏ: Bütün səhifə keçidlərində ekranı avtomatik yuxarı sıfırlayan komponent */}
+      <ScrollToTop />
+
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />

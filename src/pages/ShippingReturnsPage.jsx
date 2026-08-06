@@ -1,9 +1,9 @@
 // src/pages/ShippingReturnsPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion'; // motion əlavə olundu
 import { Truck, RotateCcw, PackageCheck, HelpCircle } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
-import AnimatedSection from '../components/common/AnimatedSection';
 
 const ShippingReturnsPage = () => {
   const { t } = useTranslation();
@@ -16,7 +16,13 @@ const ShippingReturnsPage = () => {
           subtitle={t('shipping_returns_page.subtitle', 'Sifarişlərinizin çatdırılması və qaytarılması qaydaları ilə tanış olun')} 
         />
 
-        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+        {/* Dəyişiklik: AnimatedSection yerinə dərhal açılan motion.div istifadə olundu */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg"
+        >
           
           {/* Çatdırılma Qaydaları */}
           <div className="flex items-start space-x-4">
@@ -89,7 +95,7 @@ const ShippingReturnsPage = () => {
             </div>
           </div>
 
-        </AnimatedSection>
+        </motion.div>
       </div>
     </div>
   );

@@ -1,99 +1,85 @@
+// src/pages/TermsAndConditionsPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-
+import { Scale, CreditCard, Truck, RefreshCw } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
 import AnimatedSection from '../components/common/AnimatedSection';
 
 const TermsAndConditionsPage = () => {
   const { t } = useTranslation();
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-  };
-
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-24 pb-12 text-text-light font-body">
       <div className="container mx-auto px-4 max-w-4xl">
-        <SectionHeading title={t('footer.terms_conditions')} subtitle={t('common.legal_info')} /> {/* Add common.legal_info */}
+        <SectionHeading 
+          title={t('terms_page.title', 'Şərtlər və Qaydalar')} 
+          subtitle={t('terms_page.subtitle', 'Silvera-dan alış-veriş etməzdən əvvəl istifadə şərtlərimizlə tanış olun')} 
+        />
 
-        <AnimatedSection
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.2 } }
-          }}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="text-text-muted leading-relaxed space-y-8 mt-12"
-        >
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.intro_paragraph_1')} {/* Add to translation files */}
-          </motion.p>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.intro_paragraph_2')}
-          </motion.p>
+        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+          
+          {/* Müqavilənin Şərtləri */}
+          <div className="flex items-start space-x-4">
+            <Scale className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                1. Müqavilənin Şərtləri
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Bu veb-saytdan istifadə etməklə və ya sifariş verməklə siz buradakı şərtləri və qaydaları tam şəkildə qəbul etmiş olursunuz. Silvera bu şərtləri istənilən vaxt əvvəlcədən xəbərdarlıq etmədən yeniləmək hüququnu özündə saxlayır.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_1_title', 'Acceptance of Terms')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_1_content_1')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_2_title', 'User Accounts')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_2_content_1')}
-          </motion.p>
+          {/* Sifariş və Ödəniş */}
+          <div className="flex items-start space-x-4">
+            <CreditCard className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                2. Sifariş və Ödəniş
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Saytımız üzərindən edilən sifarişlər dərhal emal olunur. Ödənişlər nağd (çatdırılma zamanı kuryerə qapıda ödəniş) və ya onlayn bank kartları vasitəsilə həyata keçirilə bilər. Təqdim olunan bütün qiymətlərə qanunvericilik üzrə vergilər daxildir.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_3_title', 'Product Information and Pricing')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_3_content_1')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_4_title', 'Orders and Payment')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_4_content_1')}
-          </motion.p>
+          {/* Çatdırılma Qaydaları */}
+          <div className="flex items-start space-x-4">
+            <Truck className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                3. Çatdırılma Qaydaları
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Sifarişlər Bakı daxilində 1-2 iş günü, digər bölgələrə isə poçt və ya kuryer xidmətləri vasitəsilə 3-5 iş günü ərzində ünvanınıza çatdırılır. Sifarişiniz təslim edilən zaman qablaşdırmanın bütövlüyünü yoxlamağınız tövsiyə olunur.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_5_title', 'Intellectual Property')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_5_content_1')}
-          </motion.p>
+          <hr className="border-secondary-bg/50" />
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_6_title', 'Limitation of Liability')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_6_content_1')}
-          </motion.p>
+          {/* Geri Qaytarma və Dəyişdirilmə (Yeni Formata Uyğunlaşdırıldı) */}
+          <div className="flex items-start space-x-4">
+            <RefreshCw className="text-accent-gold mt-1 shrink-0" size={24} />
+            <div>
+              <h2 className="text-xl font-heading text-text-light font-bold mb-3 uppercase tracking-wider">
+                4. Geri Qaytarma və Dəyişdirilmə
+              </h2>
+              <p className="text-text-muted leading-relaxed text-sm">
+                Müştərilərimiz aldıkları məhsulu, istehsal qüsuru və ya ölçü uyğunsuzluğu səbəbindən, təslim alındığı tarixdən etibarən 14 gün ərzində{" "}
+                <strong className="font-bold text-text-light uppercase tracking-wide">
+                  İSTİFADƏ OLUNMAMIŞ
+                </strong>{" "}
+                və orijinal qablaşdırmasında olmaq şərtilə dəyişdirə və ya geri qaytara bilərlər.
+              </p>
+            </div>
+          </div>
 
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_7_title', 'Governing Law')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_7_content_1')}
-          </motion.p>
-
-          <motion.h3 variants={textVariants} className="text-3xl font-heading text-text-light mt-10 mb-4 border-b border-accent-gold pb-2">
-            {t('terms_conditions.section_8_title', 'Changes to Terms')}
-          </motion.h3>
-          <motion.p variants={textVariants}>
-            {t('terms_conditions.section_8_content_1')}
-          </motion.p>
-
-          <motion.p variants={textVariants} className="text-right text-sm italic">
-            {t('terms_conditions.last_updated', 'Last updated: 15 April 2024')}
-          </motion.p>
         </AnimatedSection>
       </div>
     </div>

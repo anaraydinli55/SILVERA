@@ -40,8 +40,8 @@ const Header = () => {
         className="fixed top-0 left-0 w-full bg-primary-bg bg-opacity-90 backdrop-blur-sm z-50 shadow-lg"
       >
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="text-3xl font-heading text-accent-gold font-bold">
+          {/* Logo - Rəng qızılıdan gümüşüyə (text-[#E1E4E6]) dəyişdirildi */}
+          <Link to="/" className="text-3xl font-heading text-[#E1E4E6] font-bold">
             SILVERA
           </Link>
 
@@ -90,13 +90,12 @@ const Header = () => {
               <ShoppingCart size={20} aria-label={t('header.cart')} />
             </Link>
             <button
-  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-  /* p-3 və -mr-3 əlavə edərək klik sahəsini böyütdük */
-  className="text-text-light focus:outline-none hover:text-accent-gold transition-colors duration-300 p-3 -mr-3"
-  aria-label="Toggle mobile menu"
->
-  {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-</button>
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="text-text-light focus:outline-none hover:text-accent-gold transition-colors duration-300 p-3 -mr-3"
+              aria-label="Toggle mobile menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
         </div>
       </motion.header>
@@ -110,15 +109,14 @@ const Header = () => {
             animate="visible"
             exit="exit"
             className="lg:hidden flex flex-col"
-            /* 100% şaffaf olmayan tam qatı fon yaratmaq üçün birbaşa inline style istifadə edirik */
             style={{
               position: 'fixed',
               top: 0,
               left: 0,
               width: '100vw',
               height: '100vh',
-              backgroundColor: '#131110', // Sizin saytın dizaynına uyğun tünd arxa plan
-              zIndex: 99999, // Bütün digər elementlərin üzərində göstərilməsi üçün çox yüksək z-index
+              backgroundColor: '#131110',
+              zIndex: 99999,
               paddingTop: '6rem',
               paddingLeft: '2rem',
               paddingRight: '2rem',

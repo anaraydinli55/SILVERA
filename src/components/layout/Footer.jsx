@@ -11,12 +11,12 @@ const Footer = () => {
   const prefilledWhatsAppMessage = encodeURIComponent(t('contact_page.whatsapp_message_prefill'));
   const whatsappLink = `https://wa.me/+994554828424?text=${prefilledWhatsAppMessage}`;
 
-  // Əgər /about və /faq səhifələriniz hələ hazır deyilsə, istifadəçilərin boş səhifəyə 
-  // getməməsi üçün müvəqqəti olaraq onları mövcud '/privacy-policy' və ya '/contact' səhifələrinə yönləndiririk.
+  // YENİLƏNMƏ: Artıq /about və /faq səhifələri App.jsx daxilində qeydiyyatdan keçdiyi üçün
+  // onları öz real keçid yollarına (path: '/about' və path: '/faq') yönləndiririk.
   const footerLinks = [
-    { title: t('footer.about_us'), path: '/privacy-policy' }, // '/about' yerinə müvəqqəti yönləndirmə
+    { title: t('footer.about_us'), path: '/about' }, 
     { title: t('footer.contact_us'), path: '/contact' },
-    { title: t('footer.faq'), path: '/contact' }, // '/faq' yerinə müvəqqəti yönləndirmə
+    { title: t('footer.faq'), path: '/faq' }, 
     { title: t('footer.privacy_policy'), path: '/privacy-policy' },
     { title: t('footer.terms_conditions'), path: '/terms-conditions' },
     { title: t('footer.shipping_returns'), path: '/shipping-returns' },
@@ -70,7 +70,6 @@ const Footer = () => {
 
         {/* Column 3: Siyasətlər və Hüquqi Sənədlər */}
         <div>
-          {/* Təkrarlanmanın qarşısını almaq üçün t('footer.contact_us') yerinə t('footer.information') istifadə etdik */}
           <h3 className="text-lg font-heading text-text-light mb-5 uppercase tracking-wide-sm border-b-2 border-accent-gold inline-block pb-1">
             {t('footer.information', 'MƏLUMAT')}
           </h3>

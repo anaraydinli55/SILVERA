@@ -60,23 +60,22 @@ const HomePage = () => {
           animate="visible"
           variants={heroVariants}
         >
-          {/* Slogan - Rəng qızılı (text-accent-gold) olaraq yeniləndi */}
+          {/* Slogan - Qızılı rəng */}
           <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-heading text-accent-gold mb-6 leading-tight drop-shadow-lg">
             {t('hero_section.title')}
           </motion.h1>
           <motion.p variants={itemVariants} className="text-xl md:text-2xl font-body mb-8 drop-shadow-md">
             {t('hero_section.subtitle')}
           </motion.p>
+          
+          {/* DÜYMƏ - Birbaşa /collections səhifəsinə keçid edən Link kimi yeniləndi */}
           <motion.div variants={itemVariants}>
-            {/* Düymə - Arxa plan gümüşü, mətn tünd rəng edildi */}
-            <Button 
-              variant="primary" 
-              as={Link} 
+            <Link 
               to="/collections" 
-              className="px-10 py-4 text-lg !bg-[#E1E4E6] !text-[#131110] hover:!bg-[#C9CCCE]"
+              className="inline-block px-10 py-4 text-lg font-bold tracking-wide-sm uppercase transition-all duration-300 rounded shadow-lg bg-[#E1E4E6] text-[#131110] hover:bg-[#C9CCCE] hover:scale-105 transform"
             >
               {t('hero_section.shop_now')}
-            </Button>
+            </Link>
           </motion.div>
         </motion.div>
       </section>

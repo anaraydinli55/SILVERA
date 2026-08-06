@@ -1,9 +1,9 @@
 // src/pages/PrivacyPolicyPage.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion'; // motion əlavə olundu
 import { ShieldCheck, FileText, Lock, Globe } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
-import AnimatedSection from '../components/common/AnimatedSection';
 
 const PrivacyPolicyPage = () => {
   const { t } = useTranslation();
@@ -16,7 +16,13 @@ const PrivacyPolicyPage = () => {
           subtitle={t('privacy_page.subtitle', 'Sizin fərdi məlumatlarınızın təhlükəsizliyi bizim üçün prioritetdir')} 
         />
 
-        <AnimatedSection className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg">
+        {/* Dəyişiklik: AnimatedSection yerinə dərhal açılan motion.div istifadə olundu */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-8 mt-12 bg-[#0e121a] p-8 md:p-10 rounded-xl border border-secondary-bg"
+        >
           
           {/* Giriş */}
           <div className="flex items-start space-x-4">
@@ -46,7 +52,7 @@ const PrivacyPolicyPage = () => {
               <ul className="list-disc list-inside text-text-muted text-sm mt-3 space-y-1 pl-2">
                 <li>Ad, soyad və əlaqə məlumatları (telefon, e-poçt)</li>
                 <li>Çatdırılma və faktura ünvanı</li>
-                <li>Ödəniş məlumatları (onlayn ödənişlər tam təhlükəsiz bank vasitəsilə icra olunur və saytımızda qətiyyən saxlanılmır)</li>
+                <li>Ödəniş məlumatları (onlayn ödənişlər tam təhlükəsiz bank şlüzləri vasitəsilə icra olunur və saytımızda qətiyyən saxlanılmır)</li>
               </ul>
             </div>
           </div>
@@ -61,7 +67,7 @@ const PrivacyPolicyPage = () => {
                 3. Məlumatların Təhlükəsizliyi
               </h2>
               <p className="text-text-muted leading-relaxed text-sm">
-                Fərdi məlumatlarınızı icazəsiz daxilolmalardan, itkilərdən və ya sui-istifadə hallardan qorumaq üçün ən müasir texniki və inzibati tədbirləri tətbiq edirik. Fərdi məlumatlarınız heç bir halda üçüncü tərəflərə ötürülmür və satılmır.
+                Fərdi məlumatlarınızı icazəsiz daxilolmalardan, itkilərdən və ya sui-istifadə hallardan qorumaq üçün ən müasir texniki və inzibati tədbirləri, o cümlədən SSL şifrələmə texnologiyasını tətbiq edirik. Fərdi məlumatlarınız heç bir halda üçüncü tərəflərə ötürülmür və satılmır.
               </p>
             </div>
           </div>
@@ -81,7 +87,7 @@ const PrivacyPolicyPage = () => {
             </div>
           </div>
 
-        </AnimatedSection>
+        </motion.div>
       </div>
     </div>
   );

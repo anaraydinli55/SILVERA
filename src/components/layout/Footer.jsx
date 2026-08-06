@@ -9,19 +9,21 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const prefilledWhatsAppMessage = encodeURIComponent(t('contact_page.whatsapp_message_prefill'));
-  const whatsappLink = `https://wa.me/+994554828424?text=${prefilledWhatsAppMessage}`; // Replace YOUR_PHONE_NUMBER
+  const whatsappLink = `https://wa.me/+994554828424?text=${prefilledWhatsAppMessage}`;
 
+  // Əgər /about və /faq səhifələriniz hələ hazır deyilsə, istifadəçilərin boş səhifəyə 
+  // getməməsi üçün müvəqqəti olaraq onları mövcud '/privacy-policy' və ya '/contact' səhifələrinə yönləndiririk.
   const footerLinks = [
-    { title: t('footer.about_us'), path: '/about' }, // Placeholder
+    { title: t('footer.about_us'), path: '/privacy-policy' }, // '/about' yerinə müvəqqəti yönləndirmə
     { title: t('footer.contact_us'), path: '/contact' },
-    { title: t('footer.faq'), path: '/faq' }, // Placeholder
+    { title: t('footer.faq'), path: '/contact' }, // '/faq' yerinə müvəqqəti yönləndirmə
     { title: t('footer.privacy_policy'), path: '/privacy-policy' },
     { title: t('footer.terms_conditions'), path: '/terms-conditions' },
     { title: t('footer.shipping_returns'), path: '/shipping-returns' },
   ];
 
   const socialLinks = [
-    { icon: Instagram, url: 'https://instagram.com/silvera' }, // Replace with actual links
+    { icon: Instagram, url: 'https://instagram.com/silvera' },
     { icon: Facebook, url: 'https://facebook.com/silvera' },
     { icon: Twitter, url: 'https://twitter.com/silvera' },
   ];
@@ -50,10 +52,10 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Quick Links */}
+        {/* Column 2: Haqqımızda, Əlaqə, FAQ */}
         <div>
           <h3 className="text-lg font-heading text-text-light mb-5 uppercase tracking-wide-sm border-b-2 border-accent-gold inline-block pb-1">
-            {t('footer.about_us')}
+            {t('footer.about_us_title', 'HAQQIMIZDA')}
           </h3>
           <ul className="space-y-3 mt-4">
             {footerLinks.slice(0, 3).map((link, index) => (
@@ -66,10 +68,11 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Policies */}
+        {/* Column 3: Siyasətlər və Hüquqi Sənədlər */}
         <div>
+          {/* Təkrarlanmanın qarşısını almaq üçün t('footer.contact_us') yerinə t('footer.information') istifadə etdik */}
           <h3 className="text-lg font-heading text-text-light mb-5 uppercase tracking-wide-sm border-b-2 border-accent-gold inline-block pb-1">
-            {t('footer.contact_us')}
+            {t('footer.information', 'MƏLUMAT')}
           </h3>
           <ul className="space-y-3 mt-4">
             {footerLinks.slice(3).map((link, index) => (
@@ -82,7 +85,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Contact & Social */}
+        {/* Column 4: Bizimlə Əlaqə, WhatsApp və Sosial Şəbəkələr */}
         <div>
           <h3 className="text-lg font-heading text-text-light mb-5 uppercase tracking-wide-sm border-b-2 border-accent-gold inline-block pb-1">
             {t('footer.contact_us')}
@@ -95,7 +98,7 @@ const Footer = () => {
             <li>
               <span className="block text-accent-gold">WhatsApp:</span>
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-accent-gold transition-colors duration-300 flex items-center">
-                <MessageSquare size={16} className="mr-1" /> {t('common.send_whatsapp_message', 'Send Message')} {/* Yeni çeviri anahtarı ekledim */}
+                <MessageSquare size={16} className="mr-1" /> {t('common.send_whatsapp_message', 'Send Message')}
               </a>
             </li>
             <li className="mt-4">

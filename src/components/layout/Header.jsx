@@ -98,52 +98,38 @@ const Header = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="fixed inset-0 bg-primary-bg z-40 flex flex-col pt-20 px-8 lg:hidden"
+<AnimatePresence>
+  {isMobileMenuOpen && (
+    <motion.div
+      variants={mobileMenuVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      /* bg-primary-bg-ni sildik və z-index-i 40 olaraq saxladıq */
+      className="fixed inset-0 z-40 flex flex-col pt-20 px-8 lg:hidden"
+      /* Sitenizin tünd rəng tonuna uyğun olaraq aşağıdakı HEX kodunu dəyişə bilərsiniz (#111111, #000000 və s.) */
+      style={{ backgroundColor: '#1a1513' }} 
+    >
+      <nav className="flex flex-col space-y-6 mt-8">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.name}
+            to={item.path}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={({ isActive }) =>
+              `text-xl font-heading py-2 block border-b border-secondary-bg
+               ${isActive ? 'text-accent-gold' : 'text-text-light hover:text-accent-gold'}`
+            }
           >
-            <nav className="flex flex-col space-y-6 mt-8">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.name}
-                  to={item.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `text-xl font-heading py-2 block border-b border-secondary-bg
-                     ${isActive ? 'text-accent-gold' : 'text-text-light hover:text-accent-gold'}`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              ))}
-              <div className="pt-4 border-b border-secondary-bg">
-                <Link to="/wishlist" className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Heart size={20} className="mr-3" /> {t('header.wishlist')}
-                </Link>
-              </div>
-              <div className="border-b border-secondary-bg">
-                <Link to="/account" className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
-                  <User size={20} className="mr-3" /> {t('header.account')}
-                </Link>
-              </div>
-            </nav>
-            <div className="mt-8 flex justify-center">
-              <LanguageSwitcher />
-            </div>
-            <div className="mt-8 text-center">
-              <a href="mailto:info@silvera.com" className="text-text-muted hover:text-accent-gold transition-colors duration-300 flex items-center justify-center">
-                <Mail size={18} className="mr-2" />
-                <span className="text-lg">info@silvera.com</span>
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {item.name}
+          </NavLink>
+        ))}
+        {/* ... digər linklər eyni qalır ... */}
+      </nav>
+      {/* ... digər məzmunlar eyni qalır ... */}
+    </motion.div>
+  )}
+</AnimatePresence>
     </motion.header>
   );
 };

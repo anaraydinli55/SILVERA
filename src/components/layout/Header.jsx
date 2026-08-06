@@ -90,12 +90,13 @@ const Header = () => {
               <ShoppingCart size={20} aria-label={t('header.cart')} />
             </Link>
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-text-light focus:outline-none hover:text-accent-gold transition-colors duration-300"
-              aria-label="Toggle mobile menu"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+  /* p-3 və -mr-3 əlavə edərək klik sahəsini böyütdük */
+  className="text-text-light focus:outline-none hover:text-accent-gold transition-colors duration-300 p-3 -mr-3"
+  aria-label="Toggle mobile menu"
+>
+  {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+</button>
           </div>
         </div>
       </motion.header>

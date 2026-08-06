@@ -20,19 +20,28 @@ const FAQPage = () => {
     },
     {
       q: "Çatdırılma xidməti necə və neçə günə həyata keçirilir?",
-      a: "Bakı daxilində çatdırılma 1-2 iş günü ərzində birbaşa kuryer vasitəsilə ünvanınıza çatdırılır. Azərbaycanın digər bölgələrinə isə poçt və ya xüsusi karqo vasitəsilə 3-5 iş günü ərzində çatdırılma təmin olunur."
+      a: "Bakı daxilində çatdırılma 2-3 iş günü ərzində birbaşa kuryer vasitəsilə ünvanınıza çatdırılır. Azərbaycanın digər bölgələrinə isə poçt və ya xüsusi karqo vasitəsilə 3-5 iş günü ərzində çatdırılma təmin olunur."
     },
     {
-      q: "Məhsulu bəyənməsəm, geri qaytarma və ya dəyişdirmə mümkündürmü?",
-      a: "Bəli, aldığınız məhsulda hər hansı bir istehsal qüsuru olduqda və ya ölçüsü uyğun gəlmədikdə, 14 gün ərzində istifadə olunmamış və orijinal qablaşdırmasında olmaq şərtilə dəyişdirə və ya geri qaytara bilərsiniz."
-    },
+  q: "Məhsulu bəyənməsəm, geri qaytarma və ya dəyişdirmə mümkündürmü?",
+  /* Yazını React elementi olaraq yazırıq ki, qalınlıq və rəng effektlərini tətbiq edə bilək */
+  a: (
+    <>
+      Bəli, aldığınız məhsulda hər hansı bir istehsal qüsuru olduqda{" "}
+      <strong className="font-bold text-text-light uppercase tracking-wide">
+        İSTİFADƏ OLUNMAMIŞ
+      </strong>{" "}
+      və orijinal qablaşdırmasında olmaq şərtilə dəyişdirə və ya geri qaytara bilərsiniz.
+    </>
+  )
+}
     {
       q: "Gümüş bəzək əşyalarının qaralmaması üçün nə etməliyəm?",
       a: "Gümüş təbii olaraq hava və rütubətlə təmasda olduqda zamanla qarala bilər. Bunun qarşısını almaq üçün gümüşlərinizi ətir, krem, dəniz suyu və kimyəvi təmizləyicilərdən uzaq tutmağınız, istifadə etmədikdə isə qutusunda saxlamayınız tövsiyə olunur."
     },
     {
       q: "Ödəniş üsullarınız hansılardır?",
-      a: "Ödənişləri qapıda nağd (kuryerə), kartdan karta köçürmə və ya saytımız üzərindən onlayn şəkildə bank kartı vasitəsilə təhlükəsiz keçirə bilərsiniz."
+      a: "Ödənişləri qapıda nağd (kuryerə), kartdan karta köçürmə vasitəsilə təhlükəsiz keçirə bilərsiniz."
     }
   ];
 

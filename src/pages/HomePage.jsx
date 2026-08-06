@@ -70,13 +70,14 @@ const HomePage = () => {
           
           {/* DÜYMƏ - Birbaşa /collections səhifəsinə keçid edən Link kimi yeniləndi */}
           <motion.div variants={itemVariants}>
-            <Link 
-              to="/collections" 
-              className="inline-block px-10 py-4 text-lg font-bold tracking-wide-sm uppercase transition-all duration-300 rounded shadow-lg bg-[#E1E4E6] text-[#131110] hover:bg-[#C9CCCE] hover:scale-105 transform"
-            >
-              {t('hero_section.shop_now')}
-            </Link>
-          </motion.div>
+  <Link 
+    to="/collections" 
+    /* px-6 py-2.5 və text-sm sinifləri ilə düymə daha kompakt və zərif edildi */
+    className="inline-block px-6 py-2.5 text-sm font-bold tracking-wide-sm uppercase transition-all duration-300 rounded shadow-lg bg-[#E1E4E6] text-[#131110] hover:bg-[#C9CCCE] hover:scale-105 transform"
+  >
+    {t('hero_section.shop_now')}
+  </Link>
+</motion.div>
         </motion.div>
       </section>
 

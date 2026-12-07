@@ -12,10 +12,10 @@ import RatingStars from '../components/ui/RatingStars';
 import { products, collections, getBestSellers, getNewArrivals } from '../data/products';
 import { testimonials } from '../data/testimonials';
 
-const heroDesktop = '/images/hero-desktop.jpg';
-const heroMobile = '/images/hero-mobile.jpg';
-const brandStoryImage = '/images/brand-story.jpg';
-const trustQualityImage = '/images/trust-quality.jpg';
+const heroDesktop = '/images/hero-desktop.webp';
+const heroMobile = '/images/hero-mobile.webp';
+const brandStoryImage = '/images/brand-story.webp';
+const trustQualityImage = '/images/trust-quality.webp';
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -199,7 +199,7 @@ const HomePage = () => {
               transition={{ duration: 0.8 }}
               className="relative group overflow-hidden"
             >
-              <img src="/images/showcase-ring.jpg" alt="Showcase Ring" className="w-full h-96 object-cover object-center" />
+              <img src="/images/showcase-ring.webp" alt="Showcase Ring" className="w-full h-96 object-cover object-center" />
               <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <h3 className="text-4xl font-heading text-text-light mb-4">Elegant Halo Ring</h3>
                 <p className="text-text-muted mb-6">Timeless design with brilliant sparkle.</p>
@@ -216,7 +216,7 @@ const HomePage = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative group overflow-hidden"
               >
-                <img src="/images/showcase-necklace.jpg" alt="Showcase Necklace" className="w-full h-80 object-cover object-center" />
+                <img src="/images/showcase-necklace.webp" alt="Showcase Necklace" className="w-full h-80 object-cover object-center" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Minimalist Pendant</h3>
                   <Button variant="secondary" as={Link} to="/product/silver_necklace_celestial">
@@ -231,7 +231,7 @@ const HomePage = () => {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="relative group overflow-hidden"
               >
-                <img src="/images/showcase-earrings.jpg" alt="Showcase Earrings" className="w-full h-80 object-cover object-center" />
+                <img src="/images/showcase-earrings.webp" alt="Showcase Earrings" className="w-full h-80 object-cover object-center" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Dazzling Studs</h3>
                   <Button variant="secondary" as={Link} to="/product/silver_earrings_starlight">

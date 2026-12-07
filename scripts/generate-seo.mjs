@@ -3,7 +3,7 @@ import path from "node:path";
 import { products } from "../src/data/products.js";
 import { collections } from "../src/data/collections.js";
 
-const SITE_URL = "https://silvera-eight.vercel.app";
+const SITE_URL = "https://silvera-az.site";
 const TODAY = new Date().toISOString().split("T")[0];
 
 const escapeXml = (s) =>

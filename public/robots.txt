@@ -1,5 +1,5 @@
 # SILVERA robots.txt
-# llms.txt: https://silvera-eight.vercel.app/llms.txt
+# llms.txt: https://silvera-az.site/llms.txt
 
 User-agent: *
 Allow: /
@@ -54,4 +54,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://silvera-eight.vercel.app/sitemap.xml
+Sitemap: https://silvera-az.site/sitemap.xml

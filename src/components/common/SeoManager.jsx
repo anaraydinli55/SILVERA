@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { getProductById } from "../../data/products";
 import { collections } from "../../data/collections";
 
-const SITE_URL = "https://silvera-eight.vercel.app";
+const SITE_URL = "https://silvera-az.site";
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero-desktop.webp`;
 
 const FAQ_ITEMS = [

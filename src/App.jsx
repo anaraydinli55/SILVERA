@@ -15,6 +15,7 @@ import SearchPage from './pages/SearchPage';
 
 // Səhifələrin hər keçiddə yuxarıdan açılması üçün ScrollToTop komponenti
 import ScrollToTop from './components/common/ScrollToTop';
+import SeoManager from './components/common/SeoManager';
 
 // YENİ ƏLAVƏ: Yeni yaratdığımız Haqqımızda və FAQ səhifələrini bura idxal edirik
 import AboutPage from './pages/AboutPage';
@@ -24,6 +25,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <SeoManager />
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />

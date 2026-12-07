@@ -1,15 +1,98 @@
 <!doctype html>
-<html lang="az"> <!-- Default language set to Azerbaijani -->
+<html lang="az">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" /> <!-- Replace with your logo if available -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SILVERA | Premium Silver Jewelry</title>
-    <!-- Preload fonts for better performance -->
-    <link rel="preload" href="/assets/fonts/CormorantGaramond-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/assets/fonts/CormorantGaramond-Bold.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/assets/fonts/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/assets/fonts/Manrope-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>SILVERA | 925 Əyar Sterling Gümüş Zinət Əşyaları</title>
+    <meta
+      name="description"
+      content="SILVERA — İtalyan və Tayland zərgərlərinin əl işi olan rəsmi 925 əyar sterling gümüş üzüklər, boyunbağılar, bilərziklər, sırğalar və broşlar. Bakı və Azərbaycan üzrə sürətli çatdırılma."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Information" href="/llms.txt" />
+    <link rel="canonical" href="https://silvera-eight.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SILVERA" />
+    <meta property="og:title" content="SILVERA | 925 Əyar Sterling Gümüş Zinət Əşyaları" />
+    <meta
+      property="og:description"
+      content="925 əyar sterling gümüş üzüklər, boyunbağılar, bilərziklər, sırğalar və broşlar. Bakı daxili 1-2 iş günü çatdırılma."
+    />
+    <meta property="og:url" content="https://silvera-eight.vercel.app/" />
+    <meta property="og:image" content="https://silvera-eight.vercel.app/images/hero-desktop.webp" />
+    <meta property="og:locale" content="az_AZ" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SILVERA | 925 Əyar Sterling Gümüş Zinət Əşyaları" />
+    <meta
+      name="twitter:description"
+      content="Rəsmi 925 əyar sterling gümüş zinət əşyaları. Bakı və Azərbaycan üzrə çatdırılma."
+    />
+    <meta name="twitter:image" content="https://silvera-eight.vercel.app/images/hero-desktop.webp" />
+
+    <!-- Google Fonts (Cormorant Garamond & Manrope) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Static Schema.org JSON-LD for Search Engines & AI Crawlers -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "JewelryStore",
+            "@id": "https://silvera-eight.vercel.app/#organization",
+            "name": "SILVERA",
+            "url": "https://silvera-eight.vercel.app/",
+            "logo": "https://silvera-eight.vercel.app/logo.svg",
+            "image": "https://silvera-eight.vercel.app/images/hero-desktop.webp",
+            "description": "925 əyar sterling gümüş zinət əşyaları — İtalyan və Tayland ustalarının əl işi.",
+            "telephone": "+994554828424",
+            "email": "info@silvera.com",
+            "priceRange": "AZN",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Baku",
+              "addressCountry": "AZ"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Azerbaijan"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+994554828424",
+              "contactType": "customer service",
+              "availableLanguage": ["Azerbaijani", "English", "Russian"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://silvera-eight.vercel.app/#website",
+            "url": "https://silvera-eight.vercel.app/",
+            "name": "SILVERA",
+            "publisher": { "@id": "https://silvera-eight.vercel.app/#organization" },
+            "inLanguage": ["az", "en", "ru"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://silvera-eight.vercel.app/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

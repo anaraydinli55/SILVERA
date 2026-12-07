@@ -1,0 +1,57 @@
+# SILVERA robots.txt
+# llms.txt: https://silvera-eight.vercel.app/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+# Epochal AI Crawlers
+User-agent: Epochal-Search
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: Epochal-User
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+# OpenAI / Anthropic / Perplexity / Google / Apple AI Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /checkout
+Disallow: /search
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://silvera-eight.vercel.app/sitemap.xml

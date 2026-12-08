@@ -63,7 +63,7 @@ const HomePage = () => {
           variants={heroVariants}
         >
           {/* Slogan - Qızılı rəng */}
-          <motion.h1 variants={itemVariants} className="text-5xl sm:text-6xl md:text-8xl font-heading font-bold text-accent-gold mb-6 leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+          <motion.h1 variants={itemVariants} className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-heading font-bold text-accent-gold mb-6 leading-[1.08] whitespace-pre-line drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
             {t('hero_section.title')}
           </motion.h1>
           <motion.p variants={itemVariants} className="text-xl md:text-2xl font-body font-medium mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">

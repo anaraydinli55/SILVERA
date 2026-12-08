@@ -55,7 +55,7 @@ const HomePage = () => {
             className="absolute inset-0 w-full h-full object-cover object-center z-0"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-t from-primary-bg via-primary-bg/30 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary-bg via-primary-bg/55 to-primary-bg/35 z-10" />
         <motion.div
           className="relative z-20 text-text-light max-w-4xl px-4"
           initial="hidden"
@@ -63,10 +63,10 @@ const HomePage = () => {
           variants={heroVariants}
         >
           {/* Slogan - Qızılı rəng */}
-          <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-heading text-accent-gold mb-6 leading-tight drop-shadow-lg">
+          <motion.h1 variants={itemVariants} className="text-5xl sm:text-6xl md:text-8xl font-heading font-bold text-accent-gold mb-6 leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
             {t('hero_section.title')}
           </motion.h1>
-          <motion.p variants={itemVariants} className="text-xl md:text-2xl font-body mb-8 drop-shadow-md">
+          <motion.p variants={itemVariants} className="text-xl md:text-2xl font-body font-medium mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             {t('hero_section.subtitle')}
           </motion.p>
           

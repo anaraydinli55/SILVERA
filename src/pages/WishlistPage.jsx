@@ -18,6 +18,15 @@ const WishlistPage = () => {
   const { wishlistItems, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
 
+  const wishlistHeading =
+    lang === 'en' ? (
+      <><span className="text-accent-gold">Your</span> Wishlist</>
+    ) : lang === 'ru' ? (
+      <><span className="text-accent-gold">Ваше</span> избранное</>
+    ) : (
+      <><span className="text-accent-gold">Sizin</span> Sevimliləriniz</>
+    );
+
   const handleMoveToCart = (product) => {
     addToCart(product);
     removeFromWishlist(product.id);
@@ -26,7 +35,7 @@ const WishlistPage = () => {
   if (wishlistItems.length === 0) {
     return (
       <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-28 pb-12">
-        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('wishlist.subtitle', 'Seçdikləriniz')} />
+        <SectionHeading title={wishlistHeading} />
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,7 +54,7 @@ const WishlistPage = () => {
   return (
     <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
-        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('wishlist.subtitle', 'Seçdikləriniz')} />
+        <SectionHeading title={wishlistHeading} />
 
         <AnimatedSection className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-12">
           {wishlistItems.map((item) => (

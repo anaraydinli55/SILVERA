@@ -7,6 +7,7 @@ import { Heart, ShoppingCart, MessageSquare } from 'lucide-react'; // Whatsapp y
 import { getProductById, getRelatedProducts } from '../data/products';
 import { getLocalizedProduct } from '../data/productTranslations';
 import { useLang } from '../utils/routes';
+import { WHATSAPP_NUMBER } from '../utils/constants';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 

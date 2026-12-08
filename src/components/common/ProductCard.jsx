@@ -7,12 +7,14 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import Button from './Button'; // Button bileşeninizin yolu
 import Carousel from '../ui/Carousel';
 import { getRoutePath, useLang } from '../../utils/routes';
+import { getLocalizedProduct } from '../../data/productTranslations';
 import { useCart } from '../../contexts/CartContext';
 import { useWishlist } from '../../contexts/WishlistContext';
 
 const ProductCard = ({ product, className = '' }) => {
   const { t } = useTranslation();
   const lang = useLang();
+  const locProduct = getLocalizedProduct(product, lang);
   const { addToCart } = useCart();
   const { addToWishlist, isInWishlist } = useWishlist();
   const wishlisted = isInWishlist(product.id);
@@ -60,7 +62,7 @@ const ProductCard = ({ product, className = '' }) => {
 
         {/* Ürün Bilgileri */}
         <div className="p-5 text-center">
-          <h3 className="text-xl font-heading text-text-light mb-2 line-clamp-1">{product.name}</h3>
+          <h3 className="text-xl font-heading text-text-light mb-2 line-clamp-1">{locProduct.name}</h3>
           <p className="text-base font-body text-accent-gold">
             {t('common.price')}: {product.price} {product.currency}
           </p>

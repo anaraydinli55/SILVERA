@@ -10,6 +10,7 @@ import AnimatedSection from '../components/common/AnimatedSection';
 import { useWishlist } from '../contexts/WishlistContext';
 import { useCart } from '../contexts/CartContext';
 import { getRoutePath, useLang } from '../utils/routes';
+import { getLocalizedProduct } from '../data/productTranslations';
 
 const WishlistPage = () => {
   const { t } = useTranslation();
@@ -60,7 +61,7 @@ const WishlistPage = () => {
                 <div className="relative overflow-hidden">
                   <img
                     src={item.imageUrl}
-                    alt={item.name}
+                    alt={getLocalizedProduct(item, lang).name}
                     className="w-full h-72 object-contain bg-[#0B111F] transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
                   />
                   <div className="absolute inset-0 bg-primary-bg bg-opacity-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -73,7 +74,7 @@ const WishlistPage = () => {
                   </div>
                 </div>
                 <div className="p-5 text-center">
-                  <h3 className="text-xl font-heading text-text-light mb-2 line-clamp-1">{item.name}</h3>
+                  <h3 className="text-xl font-heading text-text-light mb-2 line-clamp-1">{getLocalizedProduct(item, lang).name}</h3>
                   <p className="text-base font-body text-accent-gold">
                     {t('common.price')}: {item.price} {item.currency}
                   </p>

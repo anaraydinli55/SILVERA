@@ -10,6 +10,7 @@ import AnimatedSection from '../components/common/AnimatedSection';
 import { useCart } from '../contexts/CartContext';
 import { CreditCard, Truck } from 'lucide-react';
 import { getRoutePath, useLang } from '../utils/routes';
+import { getLocalizedProduct } from '../data/productTranslations';
 
 const CheckoutPage = () => {
   const { t } = useTranslation();
@@ -150,7 +151,7 @@ const CheckoutPage = () => {
               </h3>
               {cartItems.map(item => (
                 <div key={item.id} className="flex justify-between text-text-muted text-lg mb-2">
-                  <span>{item.name} ({item.quantity})</span>
+                  <span>{getLocalizedProduct(item, lang).name} ({item.quantity})</span>
                   <span>{(item.price * item.quantity).toFixed(2)} {item.currency}</span>
                 </div>
               ))}

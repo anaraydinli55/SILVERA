@@ -114,7 +114,8 @@
     "dimensions": "Ölçülər:",
     "weight": "Çəki:",
     "related_products": "Oxşar Məhsullar",
-    "related_subtitle": "Bəyənə biləcəyiniz digər modellər"
+    "related_subtitle": "Bəyənə biləcəyiniz digər modellər",
+    "category": "Kateqoriya:"
   },
   "cart": {
     "shopping_cart": "Alış-veriş Səbəti",
@@ -160,11 +161,21 @@
     "update": "Yenilə",
     "total": "Cəm",
     "error_message": "Bir xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.",
-    "contact_us_subtitle": "Suallarınız üçün bizimlə əlaqə saxlayın"
+    "contact_us_subtitle": "Suallarınız üçün bizimlə əlaqə saxlayın",
+    "loading": "Yüklənir...",
+    "product_not_found": "Məhsul tapılmadı."
   },
   "not_found": {
     "title": "Səhifə Tapılmadı",
     "message": "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
     "go_home": "Ana Səhifəyə Qayıt"
+  },
+  "search_page": {
+    "title": "Axtarış",
+    "subtitle": "Arzuladığınız gümüş bəzək əşyasını tapın",
+    "placeholder": "Məhsul adı və ya kateqoriya yazın (məs: üzük, bilərzik)...",
+    "prompt": "Axtarmaq istədiyiniz məhsulun adını yuxarıdakı sahəyə daxil edin.",
+    "no_results": "Uyğun məhsul tapılmadı.",
+    "try_again": "Fərqli açar sözlərlə yenidən axtarmağı yoxlayın."
   }
 }

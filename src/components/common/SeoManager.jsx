@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getProductById } from "../../data/products";
+import { getLocalizedProduct } from "../../data/productTranslations";
 import { collections } from "../../data/collections";
 import { getRoutePath, matchRoute } from "../../utils/routes";
 
@@ -153,7 +154,8 @@ export default function SeoManager() {
     let schema = null;
 
     if (key === "product") {
-      const product = getProductById(param);
+      const rawProduct = getProductById(param);
+      const product = getLocalizedProduct(rawProduct, lang);
       if (product) {
         title = `${product.name} — ${product.price} ${product.currency || "AZN"} | SILVERA`;
         description = `${product.name} (${product.material || "925 Sterling Silver"}). ${product.description}`.slice(0, 160);

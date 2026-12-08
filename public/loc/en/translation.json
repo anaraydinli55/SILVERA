@@ -111,7 +111,8 @@
     "dimensions": "Dimensions:",
     "weight": "Weight:",
     "related_products": "Related Products",
-    "related_subtitle": "Other pieces you may like"
+    "related_subtitle": "Other pieces you may like",
+    "category": "Category:"
   },
   "cart": {
     "shopping_cart": "Shopping Cart",
@@ -157,11 +158,21 @@
     "update": "Update",
     "total": "Total",
     "error_message": "An error occurred. Please try again.",
-    "contact_us_subtitle": "Get in touch with us"
+    "contact_us_subtitle": "Get in touch with us",
+    "loading": "Loading product...",
+    "product_not_found": "Product not found."
   },
   "not_found": {
     "title": "Page Not Found",
     "message": "The page you are looking for does not exist or has been moved.",
     "go_home": "Go to Homepage"
+  },
+  "search_page": {
+    "title": "Search",
+    "subtitle": "Find your desired 925 silver jewelry piece",
+    "placeholder": "Search by product name or category (e.g. ring, bracelet)...",
+    "prompt": "Enter the product name you are looking for in the field above.",
+    "no_results": "No matching products found.",
+    "try_again": "Please try searching with different keywords."
   }
 }

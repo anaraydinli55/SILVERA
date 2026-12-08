@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { Heart, ShoppingCart, MessageSquare } from 'lucide-react'; // Whatsapp yerine MessageSquare kullanıldı
 
 import { getProductById, getRelatedProducts } from '../data/products';
+import { getLocalizedProduct } from '../data/productTranslations';
+import { useLang } from '../utils/routes';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 
@@ -17,6 +19,7 @@ import AnimatedSection from '../components/common/AnimatedSection';
 const ProductDetailPage = () => {
   const { id } = useParams();
   const { t } = useTranslation();
+  const lang = useLang();
   const { addToCart } = useCart();
   const { addToWishlist, isInWishlist } = useWishlist();
 
@@ -41,15 +44,16 @@ const ProductDetailPage = () => {
   }, [id]);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-text-light">Loading product...</div>;
+    return <div className="min-h-screen flex items-center justify-center text-text-light">{t('common.loading', 'Yüklənir...')}</div>;
   }
 
   if (!product) {
-    return <div className="min-h-screen flex items-center justify-center text-red-500">Product not found.</div>;
+    return <div className="min-h-screen flex items-center justify-center text-red-500">{t('common.product_not_found', 'Məhsul tapılmadı.')}</div>;
   }
 
+  const locProduct = getLocalizedProduct(product, lang);
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
-  const prefilledWhatsAppMessage = encodeURIComponent(`${t('contact_page.whatsapp_message_prefill')} - ${product.name} (${product.id})`);
+  const prefilledWhatsAppMessage = encodeURIComponent(`${t('contact_page.whatsapp_message_prefill')} - ${locProduct.name} (${product.id})`);
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${prefilledWhatsAppMessage}`; // Replace YOUR_WHATSAPP_NUMBER
 
   const handleAddToCart = () => {
@@ -84,7 +88,7 @@ const ProductDetailPage = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-8 lg:mt-0"
           >
-            <h1 className="text-5xl font-heading text-text-light mb-4 leading-tight">{product.name}</h1>
+            <h1 className="text-5xl font-heading text-text-light mb-4 leading-tight">{locProduct.name}</h1>
             <p className="text-3xl font-body text-accent-gold mb-6">
               {t('common.price')}: {product.price} {product.currency}
             </p>
@@ -152,7 +156,7 @@ const ProductDetailPage = () => {
                   transition={{ duration: 0.5 }}
                   className="text-text-muted leading-relaxed text-lg"
                 >
-                  {product.description}
+                  {locProduct.description}
                 </motion.p>
               )}
               {activeTab === 'details' && (
@@ -162,10 +166,10 @@ const ProductDetailPage = () => {
                   transition={{ duration: 0.5 }}
                   className="text-text-muted space-y-2 text-lg"
                 >
-                  <li><span className="font-bold text-text-light">{t('product_detail.material')}</span> {product.material}</li>
-                  <li><span className="font-bold text-text-light">{t('product_detail.dimensions')}</span> {product.dimensions}</li>
-                  <li><span className="font-bold text-text-light">{t('product_detail.weight')}</span> {product.weight}</li>
-                  <li><span className="font-bold text-text-light">{t('Məhsulun Kateqoriyası')}</span> {t(`featured_collections.${product.category.toLowerCase()}`)}</li>
+                  <li><span className="font-bold text-text-light">{t('product_detail.material')}</span> {locProduct.material}</li>
+                  <li><span className="font-bold text-text-light">{t('product_detail.dimensions')}</span> {locProduct.dimensions}</li>
+                  <li><span className="font-bold text-text-light">{t('product_detail.weight')}</span> {locProduct.weight}</li>
+                  <li><span className="font-bold text-text-light">{t('product_detail.category', 'Məhsulun Kateqoriyası:')}</span> {t(`featured_collections.${product.category.toLowerCase()}`)}</li>
                 </motion.ul>
               )}
             </div>

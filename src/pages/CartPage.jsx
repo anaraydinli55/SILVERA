@@ -9,6 +9,7 @@ import Button from '../components/common/Button';
 import AnimatedSection from '../components/common/AnimatedSection';
 import { useCart } from '../contexts/CartContext';
 import { getRoutePath, useLang } from '../utils/routes';
+import { getLocalizedProduct } from '../data/productTranslations';
 
 const CartPage = () => {
   const { t } = useTranslation();
@@ -57,11 +58,11 @@ const CartPage = () => {
                 className="flex items-center border-b border-gray-700 py-6 last:border-b-0"
               >
                 <Link to={getRoutePath('product', lang, item.id)} className="flex-shrink-0 w-24 h-24 overflow-hidden rounded-md border border-gray-600">
-                  <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain bg-[#0B111F]" />
+                  <img src={item.imageUrl} alt={getLocalizedProduct(item, lang).name} className="w-full h-full object-contain bg-[#0B111F]" />
                 </Link>
                 <div className="ml-6 flex-grow">
                   <Link to={getRoutePath('product', lang, item.id)} className="text-xl font-heading text-text-light hover:text-accent-gold transition-colors duration-300 block mb-2">
-                    {item.name}
+                    {getLocalizedProduct(item, lang).name}
                   </Link>
                   <p className="text-accent-gold text-lg mb-2">
                     {t('common.price')}: {item.price} {item.currency}

@@ -3,50 +3,93 @@
 
 User-agent: *
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sebet
+Disallow: /sevimliler
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /hesab
+Disallow: /en/cart
+Disallow: /en/wishlist
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /en/account
+Disallow: /ru/korzina
+Disallow: /ru/izbrannoe
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+Disallow: /ru/akkaunt
 
-# Epochal AI Crawlers
 User-agent: Epochal-Search
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: Epochal-User
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
-# OpenAI / Anthropic / Perplexity / Google / Apple AI Crawlers
 User-agent: GPTBot
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /checkout
-Disallow: /search
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
 
 User-agent: Google-Extended
 Allow: /

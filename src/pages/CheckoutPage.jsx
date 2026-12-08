@@ -9,9 +9,11 @@ import Input from '../components/ui/Input';
 import AnimatedSection from '../components/common/AnimatedSection';
 import { useCart } from '../contexts/CartContext';
 import { CreditCard, Truck } from 'lucide-react';
+import { getRoutePath, useLang } from '../utils/routes';
 
 const CheckoutPage = () => {
   const { t } = useTranslation();
+  const lang = useLang();
   const navigate = useNavigate();
   const { cartItems, getSubtotal, clearCart } = useCart();
 
@@ -46,7 +48,7 @@ const CheckoutPage = () => {
     e.preventDefault();
     if (cartItems.length === 0) {
       alert(t('cart.empty_cart'));
-      navigate('/cart');
+      navigate(getRoutePath('cart', lang));
       return;
     }
 
@@ -61,7 +63,7 @@ const CheckoutPage = () => {
     setTimeout(() => {
       alert(t('checkout.order_placed_success')); // Add this translation key
       clearCart();
-      navigate('/'); // Redirect to home or an order confirmation page
+      navigate(getRoutePath('home', lang)); // Redirect to home or an order confirmation page
     }, 1500);
   };
 
@@ -76,7 +78,7 @@ const CheckoutPage = () => {
           className="text-center"
         >
           <p className="text-2xl text-text-muted mb-8">{t('cart.empty_cart')}</p>
-          <Button as={Link} to="/collections" variant="primary" className="px-8 py-3 text-lg">
+          <Button as={Link} to={getRoutePath('collections', lang)} variant="primary" className="px-8 py-3 text-lg">
             {t('cart.continue_shopping')}
           </Button>
         </motion.div>

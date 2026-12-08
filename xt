@@ -1,0 +1,100 @@
+# SILVERA robots.txt
+# llms.txt: https://silvera-az.site/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /sebet
+Disallow: /sevimliler
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /hesab
+Disallow: /en/cart
+Disallow: /en/wishlist
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /en/account
+Disallow: /ru/korzina
+Disallow: /ru/izbrannoe
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+Disallow: /ru/akkaunt
+
+User-agent: Epochal-Search
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: Epochal-User
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: GPTBot
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /sifaris
+Disallow: /axtaris
+Disallow: /en/checkout
+Disallow: /en/search
+Disallow: /ru/oformlenie
+Disallow: /ru/poisk
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://silvera-az.site/sitemap.xml

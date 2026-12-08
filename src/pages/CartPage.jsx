@@ -8,9 +8,11 @@ import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import AnimatedSection from '../components/common/AnimatedSection';
 import { useCart } from '../contexts/CartContext';
+import { getRoutePath, useLang } from '../utils/routes';
 
 const CartPage = () => {
   const { t } = useTranslation();
+  const lang = useLang();
   const { cartItems, updateQuantity, removeFromCart, getSubtotal } = useCart();
 
   if (cartItems.length === 0) {
@@ -24,7 +26,7 @@ const CartPage = () => {
           className="text-center"
         >
           <p className="text-2xl text-text-muted mb-8">{t('cart.empty_cart')}</p>
-          <Button as={Link} to="/collections" variant="primary" className="px-8 py-3 text-lg">
+          <Button as={Link} to={getRoutePath('collections', lang)} variant="primary" className="px-8 py-3 text-lg">
             {t('cart.continue_shopping')}
           </Button>
         </motion.div>
@@ -54,11 +56,11 @@ const CartPage = () => {
                 transition={{ duration: 0.5 }}
                 className="flex items-center border-b border-gray-700 py-6 last:border-b-0"
               >
-                <Link to={`/product/${item.id}`} className="flex-shrink-0 w-24 h-24 overflow-hidden rounded-md border border-gray-600">
+                <Link to={getRoutePath('product', lang, item.id)} className="flex-shrink-0 w-24 h-24 overflow-hidden rounded-md border border-gray-600">
                   <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover object-center" />
                 </Link>
                 <div className="ml-6 flex-grow">
-                  <Link to={`/product/${item.id}`} className="text-xl font-heading text-text-light hover:text-accent-gold transition-colors duration-300 block mb-2">
+                  <Link to={getRoutePath('product', lang, item.id)} className="text-xl font-heading text-text-light hover:text-accent-gold transition-colors duration-300 block mb-2">
                     {item.name}
                   </Link>
                   <p className="text-accent-gold text-lg mb-2">
@@ -105,7 +107,7 @@ const CartPage = () => {
             <p className="text-text-muted text-sm mb-6">
               {t('checkout.shipping_tax_note')} {/* Add this translation key */}
             </p>
-            <Button as={Link} to="/checkout" variant="primary" className="w-full py-4 text-xl">
+            <Button as={Link} to={getRoutePath('checkout', lang)} variant="primary" className="w-full py-4 text-xl">
               {t('cart.checkout')}
             </Button>
           </AnimatedSection>

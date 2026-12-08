@@ -143,6 +143,7 @@
     "place_order": "Sifarişi Yerləşdir"
   },
   "common": {
+    "no_products_found": "Bu kateqoriyada məhsul tapılmadı.",
     "price": "Qiymət",
     "add": "Əlavə Et",
     "remove": "Sil",
@@ -151,5 +152,10 @@
     "update": "Yenilə",
     "total": "Cəm",
     "error_message": "Bir xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
+  },
+  "not_found": {
+    "title": "Səhifə Tapılmadı",
+    "message": "Axtardığınız səhifə mövcud deyil və ya köçürülüb.",
+    "go_home": "Ana Səhifəyə Qayıt"
   }
 }

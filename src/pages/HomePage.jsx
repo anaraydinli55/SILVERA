@@ -11,6 +11,7 @@ import RatingStars from '../components/ui/RatingStars';
 
 import { products, collections, getBestSellers, getNewArrivals } from '../data/products';
 import { testimonials } from '../data/testimonials';
+import { getRoutePath, useLang } from '../utils/routes';
 
 const heroDesktop = '/images/hero-desktop.webp';
 const heroMobile = '/images/hero-mobile.webp';
@@ -19,6 +20,7 @@ const trustQualityImage = '/images/trust-quality.webp';
 
 const HomePage = () => {
   const { t } = useTranslation();
+  const lang = useLang();
 
   const bestSellers = getBestSellers(4);
   const newArrivals = getNewArrivals(4);
@@ -71,7 +73,7 @@ const HomePage = () => {
           {/* DÜYMƏ - Birbaşa /collections səhifəsinə keçid edən Link kimi yeniləndi */}
           <motion.div variants={itemVariants}>
   <Link 
-    to="/collections" 
+    to={getRoutePath('collections', lang)} 
     /* px-6 py-2.5 və text-sm sinifləri ilə düymə daha kompakt və zərif edildi */
     className="inline-block px-6 py-2.5 text-sm font-bold tracking-wide-sm uppercase transition-all duration-300 rounded shadow-lg bg-[#E1E4E6] text-[#131110] hover:bg-[#C9CCCE] hover:scale-105 transform"
   >
@@ -101,7 +103,7 @@ const HomePage = () => {
                   className="w-full h-80 object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex items-center justify-center p-4">
-                  <Link to={collection.path} className="text-center">
+                  <Link to={getRoutePath('collection', lang, collection.id)} className="text-center">
                     <h3 className="text-3xl font-heading text-text-light group-hover:text-accent-gold transition-colors duration-300 mb-2">
                       {t(`featured_collections.${collection.id}`)}
                     </h3>
@@ -126,7 +128,7 @@ const HomePage = () => {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button variant="secondary" as={Link} to="/best-sellers" className="px-8 py-3">
+            <Button variant="secondary" as={Link} to={getRoutePath('bestSellers', lang)} className="px-8 py-3">
               {t('best_sellers.discover_more')}
             </Button>
           </div>
@@ -143,7 +145,7 @@ const HomePage = () => {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button variant="secondary" as={Link} to="/new-arrivals" className="px-8 py-3">
+            <Button variant="secondary" as={Link} to={getRoutePath('newArrivals', lang)} className="px-8 py-3">
               {t('new_arrivals.explore_latest')}
             </Button>
           </div>
@@ -180,7 +182,7 @@ const HomePage = () => {
             <p className="text-lg text-text-muted leading-relaxed">
               {t('brand_story.paragraph2')}
             </p>
-            <Button variant="primary" as={Link} to="/about" className="mt-8 px-8 py-3">
+            <Button variant="primary" as={Link} to={getRoutePath('about', lang)} className="mt-8 px-8 py-3">
               {t('footer.about_us')}
             </Button>
           </motion.div>
@@ -203,7 +205,7 @@ const HomePage = () => {
               <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <h3 className="text-4xl font-heading text-text-light mb-4">Elegant Halo Ring</h3>
                 <p className="text-text-muted mb-6">Timeless design with brilliant sparkle.</p>
-                <Button variant="secondary" as={Link} to="/product/silver_ring_eternity">
+                <Button variant="secondary" as={Link} to={getRoutePath('product', lang, 'silver_ring_eternity')}>
                   {t('common.view_details')}
                 </Button>
               </div>
@@ -219,7 +221,7 @@ const HomePage = () => {
                 <img src="/images/showcase-necklace.webp" alt="Showcase Necklace" className="w-full h-80 object-cover object-center" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Minimalist Pendant</h3>
-                  <Button variant="secondary" as={Link} to="/product/silver_necklace_celestial">
+                  <Button variant="secondary" as={Link} to={getRoutePath('product', lang, 'silver_necklace_celestial')}>
                     {t('common.view_details')}
                   </Button>
                 </div>
@@ -234,7 +236,7 @@ const HomePage = () => {
                 <img src="/images/showcase-earrings.webp" alt="Showcase Earrings" className="w-full h-80 object-cover object-center" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Dazzling Studs</h3>
-                  <Button variant="secondary" as={Link} to="/product/silver_earrings_starlight">
+                  <Button variant="secondary" as={Link} to={getRoutePath('product', lang, 'silver_earrings_starlight')}>
                     {t('common.view_details')}
                   </Button>
                 </div>
@@ -242,7 +244,7 @@ const HomePage = () => {
             </div>
           </div>
           <div className="text-center mt-12">
-            <Button variant="secondary" as={Link} to="/collections" className="px-8 py-3">
+            <Button variant="secondary" as={Link} to={getRoutePath('collections', lang)} className="px-8 py-3">
               {t('product_showcase.view_all_products')}
             </Button>
           </div>
@@ -357,7 +359,7 @@ const HomePage = () => {
             subtitle={t('call_to_action.subtitle')}
             className="text-text-light"
           />
-          <Button variant="primary" as={Link} to="/collections" className="mt-8 px-10 py-4 text-lg">
+          <Button variant="primary" as={Link} to={getRoutePath('collections', lang)} className="mt-8 px-10 py-4 text-lg">
             {t('call_to_action.shop_all')}
           </Button>
         </div>

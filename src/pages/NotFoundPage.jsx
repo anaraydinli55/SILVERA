@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { getRoutePath, useLang } from '../utils/routes';
 
 const NotFoundPage = () => {
-  const { t } = useTranslation(); // You'd need to add 'not_found.title', 'not_found.message', 'not_found.go_home' to translations
+  const { t } = useTranslation();
+  const lang = useLang(); // You'd need to add 'not_found.title', 'not_found.message', 'not_found.go_home' to translations
 
   return (
     <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center text-center text-text-light py-20">
@@ -21,7 +23,7 @@ const NotFoundPage = () => {
           {t('not_found.message', 'The page you are looking for does not exist or has been moved.')}
         </p>
         <Link
-          to="/"
+          to={getRoutePath('home', lang)}
           className="inline-block bg-accent-gold text-primary-bg uppercase text-lg font-bold tracking-wide-sm py-3 px-8
                      hover:bg-opacity-90 transition-colors duration-300"
         >

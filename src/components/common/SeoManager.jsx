@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getProductById } from "../../data/products";
 import { collections } from "../../data/collections";
+import { getRoutePath, matchRoute } from "../../utils/routes";
 
 const SITE_URL = "https://silvera-az.site";
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero-desktop.webp`;
@@ -33,6 +34,8 @@ const FAQ_ITEMS = [
   }
 ];
 
+const OG_LOCALES = { az: "az_AZ", en: "en_US", ru: "ru_RU" };
+
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -43,11 +46,15 @@ function setMeta(attr, key, content) {
   el.setAttribute("content", content);
 }
 
-function setCanonical(href) {
-  let el = document.head.querySelector('link[rel="canonical"]');
+function setLink(rel, href, extraAttrs = {}) {
+  const selector = extraAttrs.hreflang
+    ? `link[rel="${rel}"][hreflang="${extraAttrs.hreflang}"]`
+    : `link[rel="${rel}"]`;
+  let el = document.head.querySelector(selector);
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute("rel", "canonical");
+    el.setAttribute("rel", rel);
+    for (const [k, v] of Object.entries(extraAttrs)) el.setAttribute(k, v);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
@@ -73,22 +80,80 @@ export default function SeoManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const matched = matchRoute(pathname);
+    const { key, lang, param } = matched;
     const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
     const url = `${SITE_URL}${cleanPath}`;
 
-    let title = "SILVERA | 925 Əyar Sterling Gümüş Zinət Əşyaları";
-    let description =
-      "SILVERA — İtalyan və Tayland zərgərlərinin əl işi olan rəsmi 925 əyar sterling gümüş üzüklər, boyunbağılar, bilərziklər, sırğalar və broşlar.";
+    const copy = {
+      az: {
+        homeTitle: "SILVERA | 925 Əyar Sterling Gümüş Zinət Əşyaları",
+        homeDesc: "SILVERA — İtalyan və Tayland zərgərlərinin əl işi olan rəsmi 925 əyar sterling gümüş üzüklər, boyunbağılar, bilərziklər, sırğalar və broşlar.",
+        collections: "Gümüş Kolleksiyalar — Üzük, Boyunbağı, Bilərzik, Sırğa, Broş | SILVERA",
+        bestSellers: "Ən Çox Satılan 925 Gümüş Məhsullar | SILVERA",
+        newArrivals: "Yeni Gələn 925 Gümüş Zinət Əşyaları | SILVERA",
+        cart: "Alış-veriş Səbəti | SILVERA",
+        wishlist: "Sevimlilər | SILVERA",
+        checkout: "Sifarişi Rəsmiləşdir | SILVERA",
+        search: "Axtarış | SILVERA",
+        about: "Haqqımızda — 925 Əyar Gümüş Sənətkarlığı | SILVERA",
+        faq: "Tez-tez Verilən Suallar (FAQ) | SILVERA",
+        contact: "Əlaqə və WhatsApp Sifariş | SILVERA",
+        shippingReturns: "Çatdırılma və Geri Qaytarma Şərtləri | SILVERA",
+        privacyPolicy: "Məxfilik Siyasəti | SILVERA",
+        termsConditions: "İstifadə Şərtləri | SILVERA",
+        account: "Şəxsi Kabinet | SILVERA",
+        notFound: "Səhifə tapılmadı | SILVERA"
+      },
+      en: {
+        homeTitle: "SILVERA | 925 Sterling Silver Jewelry — Baku, Azerbaijan",
+        homeDesc: "Handcrafted 925 sterling silver rings, necklaces, bracelets, earrings and brooches by Italian and Thai artisans.",
+        collections: "Sterling Silver Collections | SILVERA",
+        bestSellers: "Best Selling 925 Silver Jewelry | SILVERA",
+        newArrivals: "New Arrivals — 925 Sterling Silver | SILVERA",
+        cart: "Shopping Cart | SILVERA",
+        wishlist: "Your Wishlist | SILVERA",
+        checkout: "Checkout | SILVERA",
+        search: "Search | SILVERA",
+        about: "About SILVERA — 925 Sterling Silver Craftsmanship",
+        faq: "Frequently Asked Questions (FAQ) | SILVERA",
+        contact: "Contact & WhatsApp Orders | SILVERA",
+        shippingReturns: "Shipping & Returns | SILVERA",
+        privacyPolicy: "Privacy Policy | SILVERA",
+        termsConditions: "Terms & Conditions | SILVERA",
+        account: "My Account | SILVERA",
+        notFound: "Page Not Found | SILVERA"
+      },
+      ru: {
+        homeTitle: "SILVERA | Ювелирные изделия из серебра 925 пробы — Баку",
+        homeDesc: "Кольца, ожерелья, браслеты, серьги и броши из стерлингового серебра 925 пробы ручной работы итальянских и тайских мастеров.",
+        collections: "Коллекции серебра 925 пробы | SILVERA",
+        bestSellers: "Хиты продаж — Серебро 925 | SILVERA",
+        newArrivals: "Новинки — Серебряные украшения | SILVERA",
+        cart: "Корзина | SILVERA",
+        wishlist: "Избранное | SILVERA",
+        checkout: "Оформление заказа | SILVERA",
+        search: "Поиск | SILVERA",
+        about: "О нас — Ювелирное искусство SILVERA",
+        faq: "Частые вопросы (FAQ) | SILVERA",
+        contact: "Контакты и заказ в WhatsApp | SILVERA",
+        shippingReturns: "Доставка и возврат | SILVERA",
+        privacyPolicy: "Политика конфиденциальности | SILVERA",
+        termsConditions: "Условия использования | SILVERA",
+        account: "Личный кабинет | SILVERA",
+        notFound: "Страница не найдена | SILVERA"
+      }
+    }[lang];
+
+    let title = copy.homeTitle;
+    let description = copy.homeDesc;
     let image = DEFAULT_IMAGE;
     let robots = "index, follow, max-image-preview:large, max-snippet:-1";
     let ogType = "website";
     let schema = null;
 
-    const productMatch = cleanPath.match(/^\/product\/([^/]+)$/);
-    const colMatch = cleanPath.match(/^\/collections\/([^/]+)$/);
-
-    if (productMatch) {
-      const product = getProductById(decodeURIComponent(productMatch[1]));
+    if (key === "product") {
+      const product = getProductById(param);
       if (product) {
         title = `${product.name} — ${product.price} ${product.currency || "AZN"} | SILVERA`;
         description = `${product.name} (${product.material || "925 Sterling Silver"}). ${product.description}`.slice(0, 160);
@@ -121,21 +186,21 @@ export default function SeoManager() {
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-                { "@type": "ListItem", position: 2, name: "Collections", item: `${SITE_URL}/collections` },
+                { "@type": "ListItem", position: 1, name: "SILVERA", item: `${SITE_URL}${getRoutePath("home", lang)}` },
+                { "@type": "ListItem", position: 2, name: copy.collections, item: `${SITE_URL}${getRoutePath("collections", lang)}` },
                 { "@type": "ListItem", position: 3, name: product.name, item: url }
               ]
             }
           ]
         };
       } else {
-        title = "Məhsul tapılmadı | SILVERA";
+        title = copy.notFound;
         robots = "noindex, nofollow";
       }
-    } else if (colMatch) {
-      const col = collections.find((c) => c.id === colMatch[1]);
+    } else if (key === "collection") {
+      const col = collections.find((c) => c.id === param);
       if (col) {
-        title = `${col.name} — 925 Gümüş Kolleksiyası | SILVERA`;
+        title = `${col.name} — 925 Sterling Silver | SILVERA`;
         description = col.description;
         image = `${SITE_URL}${col.imageUrl}`;
         schema = {
@@ -146,50 +211,41 @@ export default function SeoManager() {
           url
         };
       }
-    } else if (cleanPath === "/collections") {
-      title = "Gümüş Kolleksiyalar — Üzük, Boyunbağı, Bilərzik, Sırğa, Broş | SILVERA";
-      description = "SILVERA 925 əyar gümüş zinət əşyalarının bütün kolleksiyaları.";
-    } else if (cleanPath === "/faq") {
-      title = "Tez-tez Verilən Suallar (FAQ) | SILVERA";
-      description = "925 əyar gümüş, Bakı və Azərbaycan üzrə çatdırılma, geri qaytarma və ödəniş haqqında sualların cavabları.";
+    } else if (key === "faq") {
+      title = copy.faq;
       schema = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         mainEntity: FAQ_ITEMS.map((item) => ({
           "@type": "Question",
           name: item.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.a
-          }
+          acceptedAnswer: { "@type": "Answer", text: item.a }
         }))
       };
-    } else if (cleanPath === "/about") {
-      title = "Haqqımızda — 925 Əyar Gümüş Sənətkarlığı | SILVERA";
-      description = "SILVERA haqqında: İtalyan və Tayland zərgərlərinin əl işi olan 925 əyar sterling gümüş zinət əşyaları.";
-    } else if (cleanPath === "/contact") {
-      title = "Əlaqə və WhatsApp Sifariş | SILVERA";
-      description = "SILVERA ilə əlaqə: WhatsApp +994554828424, e-poçt info@silvera.com.";
-    } else if (cleanPath === "/shipping-returns") {
-      title = "Çatdırılma və Geri Qaytarma Şərtləri | SILVERA";
-      description = "Bakı daxilində 1-2 iş günü, bölgələrə 3-5 iş günü çatdırılma və geri qaytarma qaydaları.";
-    } else if (cleanPath === "/privacy-policy") {
-      title = "Məxfilik Siyasəti | SILVERA";
-    } else if (cleanPath === "/terms-conditions") {
-      title = "İstifadə Şərtləri | SILVERA";
-    } else if (cleanPath === "/checkout" || cleanPath === "/search") {
-      title = cleanPath === "/checkout" ? "Sifarişi Rəsmiləşdir | SILVERA" : "Axtarış | SILVERA";
+    } else if (key === "notFound") {
+      title = copy.notFound;
       robots = "noindex, nofollow";
-    } else if (cleanPath !== "/") {
-      title = "Səhifə tapılmadı | SILVERA";
+    } else if (["checkout", "search", "cart", "wishlist", "account"].includes(key)) {
+      title = copy[key];
       robots = "noindex, nofollow";
+    } else if (copy[key]) {
+      title = copy[key];
     }
 
     document.title = title;
-    setCanonical(url);
+    setLink("canonical", url);
+
+    if (key !== "notFound") {
+      setLink("alternate", `${SITE_URL}${getRoutePath(key, "az", param)}`, { hreflang: "az" });
+      setLink("alternate", `${SITE_URL}${getRoutePath(key, "en", param)}`, { hreflang: "en" });
+      setLink("alternate", `${SITE_URL}${getRoutePath(key, "ru", param)}`, { hreflang: "ru" });
+      setLink("alternate", `${SITE_URL}${getRoutePath(key, "az", param)}`, { hreflang: "x-default" });
+    }
+
     setMeta("name", "description", description);
     setMeta("name", "robots", robots);
     setMeta("property", "og:type", ogType);
+    setMeta("property", "og:locale", OG_LOCALES[lang]);
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:url", url);

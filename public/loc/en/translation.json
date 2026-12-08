@@ -140,6 +140,7 @@
     "place_order": "Place Order"
   },
   "common": {
+    "no_products_found": "No products found in this category.",
     "price": "Price",
     "add": "Add",
     "remove": "Remove",
@@ -148,5 +149,10 @@
     "update": "Update",
     "total": "Total",
     "error_message": "An error occurred. Please try again."
+  },
+  "not_found": {
+    "title": "Page Not Found",
+    "message": "The page you are looking for does not exist or has been moved.",
+    "go_home": "Go to Homepage"
   }
 }

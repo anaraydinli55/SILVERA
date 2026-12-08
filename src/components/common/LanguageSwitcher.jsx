@@ -1,12 +1,18 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { getLangFromPath, translatePath } from '../../utils/routes';
 
 const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const currentLang = getLangFromPath(pathname);
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
+    navigate(translatePath(pathname, lng));
   };
 
   const languages = [
@@ -22,7 +28,7 @@ const LanguageSwitcher = () => {
           key={lang.code}
           onClick={() => changeLanguage(lang.code)}
           className={`text-sm font-body uppercase px-2 py-1 rounded
-                      ${i18n.language === lang.code
+                      ${currentLang === lang.code
                         ? 'bg-accent-gold text-primary-bg'
                         : 'text-text-muted hover:text-accent-gold hover:bg-secondary-bg'
                       }

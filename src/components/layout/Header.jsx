@@ -4,24 +4,26 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Search, Heart, ShoppingCart, User, Mail } from 'lucide-react';
 import LanguageSwitcher from '../common/LanguageSwitcher';
+import { getRoutePath, useLang } from '../../utils/routes';
 
 const Header = () => {
   const { t } = useTranslation();
+  const lang = useLang();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: t('header.home'), path: '/' },
-    { name: t('header.collections'), path: '/collections' },
-    { name: t('header.new_arrivals'), path: '/new-arrivals' },
-    { name: t('header.best_sellers'), path: '/best-sellers' },
-    { name: t('header.contact'), path: '/contact' },
+    { name: t('header.home'), path: getRoutePath('home', lang) },
+    { name: t('header.collections'), path: getRoutePath('collections', lang) },
+    { name: t('header.new_arrivals'), path: getRoutePath('newArrivals', lang) },
+    { name: t('header.best_sellers'), path: getRoutePath('bestSellers', lang) },
+    { name: t('header.contact'), path: getRoutePath('contact', lang) },
   ];
 
   const iconNavItems = [
-    { icon: Search, label: t('header.search'), path: '/search' },
-    { icon: Heart, label: t('header.wishlist'), path: '/wishlist' },
-    { icon: ShoppingCart, label: t('header.cart'), path: '/cart' },
-    { icon: User, label: t('header.account'), path: '/account' },
+    { icon: Search, label: t('header.search'), path: getRoutePath('search', lang) },
+    { icon: Heart, label: t('header.wishlist'), path: getRoutePath('wishlist', lang) },
+    { icon: ShoppingCart, label: t('header.cart'), path: getRoutePath('cart', lang) },
+    { icon: User, label: t('header.account'), path: getRoutePath('account', lang) },
   ];
 
   const mobileMenuVariants = {
@@ -41,7 +43,7 @@ const Header = () => {
       >
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo - Rəng qızılıdan gümüşüyə (text-[#E1E4E6]) dəyişdirildi */}
-          <Link to="/" className="text-3xl font-heading text-[#E1E4E6] font-bold">
+          <Link to={getRoutePath('home', lang)} className="text-3xl font-heading text-[#E1E4E6] font-bold">
             SILVERA
           </Link>
 
@@ -83,10 +85,10 @@ const Header = () => {
 
           {/* Mobile Menu Toggle & Icons (Mobil cihazlar üçün) */}
           <div className="flex lg:hidden items-center space-x-4">
-            <Link to="/search" className="text-text-light hover:text-accent-gold transition-colors duration-300">
+            <Link to={getRoutePath('search', lang)} className="text-text-light hover:text-accent-gold transition-colors duration-300">
               <Search size={20} aria-label={t('header.search')} />
             </Link>
-            <Link to="/cart" className="text-text-light hover:text-accent-gold transition-colors duration-300">
+            <Link to={getRoutePath('cart', lang)} className="text-text-light hover:text-accent-gold transition-colors duration-300">
               <ShoppingCart size={20} aria-label={t('header.cart')} />
             </Link>
             <button
@@ -138,12 +140,12 @@ const Header = () => {
                 </NavLink>
               ))}
               <div className="pt-4 border-b border-secondary-bg">
-                <Link to="/wishlist" className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link to={getRoutePath('wishlist', lang)} className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
                   <Heart size={20} className="mr-3" /> {t('header.wishlist')}
                 </Link>
               </div>
               <div className="border-b border-secondary-bg">
-                <Link to="/account" className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link to={getRoutePath('account', lang)} className="flex items-center py-2 text-xl font-heading text-text-light hover:text-accent-gold" onClick={() => setIsMobileMenuOpen(false)}>
                   <User size={20} className="mr-3" /> {t('header.account')}
                 </Link>
               </div>

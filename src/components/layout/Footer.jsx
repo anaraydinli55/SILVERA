@@ -3,23 +3,25 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { getRoutePath, useLang } from '../../utils/routes';
 
 const Footer = () => {
   const { t } = useTranslation();
+  const lang = useLang();
   const currentYear = new Date().getFullYear();
 
   const prefilledWhatsAppMessage = encodeURIComponent(t('contact_page.whatsapp_message_prefill'));
   const whatsappLink = `https://wa.me/+994554828424?text=${prefilledWhatsAppMessage}`;
 
   // YENİLƏNMƏ: Artıq /about və /faq səhifələri App.jsx daxilində qeydiyyatdan keçdiyi üçün
-  // onları öz real keçid yollarına (path: '/about' və path: '/faq') yönləndiririk.
+  // onları öz real keçid yollarına (path: getRoutePath('about', lang) və path: getRoutePath('faq', lang)) yönləndiririk.
   const footerLinks = [
-    { title: t('footer.about_us'), path: '/about' }, 
-    { title: t('footer.contact_us'), path: '/contact' },
-    { title: t('footer.faq'), path: '/faq' }, 
-    { title: t('footer.privacy_policy'), path: '/privacy-policy' },
-    { title: t('footer.terms_conditions'), path: '/terms-conditions' },
-    { title: t('footer.shipping_returns'), path: '/shipping-returns' },
+    { title: t('footer.about_us'), path: getRoutePath('about', lang) }, 
+    { title: t('footer.contact_us'), path: getRoutePath('contact', lang) },
+    { title: t('footer.faq'), path: getRoutePath('faq', lang) }, 
+    { title: t('footer.privacy_policy'), path: getRoutePath('privacyPolicy', lang) },
+    { title: t('footer.terms_conditions'), path: getRoutePath('termsConditions', lang) },
+    { title: t('footer.shipping_returns'), path: getRoutePath('shippingReturns', lang) },
   ];
 
   const socialLinks = [
@@ -44,7 +46,7 @@ const Footer = () => {
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand Info */}
         <div className="col-span-full lg:col-span-1 text-center lg:text-left">
-          <Link to="/" className="text-4xl font-heading text-accent-gold font-bold block mb-4">
+          <Link to={getRoutePath('home', lang)} className="text-4xl font-heading text-accent-gold font-bold block mb-4">
             SILVERA
           </Link>
           <p className="text-sm leading-relaxed max-w-sm mx-auto lg:mx-0">

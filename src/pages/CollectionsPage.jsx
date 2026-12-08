@@ -1,35 +1,62 @@
-// src/pages/CollectionsPage.jsx
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 import SectionHeading from '../components/common/SectionHeading';
 import ProductCard from '../components/common/ProductCard';
 import { products, collections } from '../data/products';
+import { getRoutePath, resolveCollectionId, useLang } from '../utils/routes';
 
-const CollectionsPage = () => {
+const CollectionsPage = ({ mode = 'all' }) => {
   const { t } = useTranslation();
   const { collectionId } = useParams();
+  const navigate = useNavigate();
+  const lang = useLang();
 
-  const [activeCategory, setActiveCategory] = useState(collectionId ? collectionId.toLowerCase() : 'all');
+  const resolvedId = collectionId ? resolveCollectionId(collectionId) || collectionId.toLowerCase() : 'all';
+  const [activeCategory, setActiveCategory] = useState(resolvedId);
 
   useEffect(() => {
-    if (collectionId) {
-      setActiveCategory(collectionId.toLowerCase());
+    if (mode !== 'all') {
+      setActiveCategory('all');
+    } else if (collectionId) {
+      setActiveCategory(resolveCollectionId(collectionId) || collectionId.toLowerCase());
     } else {
       setActiveCategory('all');
     }
-  }, [collectionId]);
+  }, [collectionId, mode]);
 
-  const filteredProducts = activeCategory === 'all'
-    ? products
-    : products.filter(product => product.category.toLowerCase() === activeCategory);
+  const baseProducts =
+    mode === 'best-sellers'
+      ? products.filter((p) => p.isBestSeller)
+      : mode === 'new-arrivals'
+      ? products.filter((p) => p.isNewArrival)
+      : products;
+
+  const filteredProducts =
+    activeCategory === 'all'
+      ? baseProducts
+      : baseProducts.filter((product) => product.category.toLowerCase() === activeCategory);
+
+  const pageTitle =
+    mode === 'best-sellers'
+      ? t('best_sellers.title')
+      : mode === 'new-arrivals'
+      ? t('new_arrivals.title')
+      : t('header.collections');
+
+  const handleSelect = (catId) => {
+    setActiveCategory(catId);
+    if (mode === 'all') {
+      navigate(catId === 'all' ? getRoutePath('collections', lang) : getRoutePath('collection', lang, catId));
+    }
+  };
 
   return (
     <div className="bg-primary-bg min-h-screen pt-24 pb-12">
       <div className="container mx-auto px-4">
-        <SectionHeading title={t('header.collections')} subtitle={t('product_showcase.subtitle')} />
+        <SectionHeading title={pageTitle} subtitle={t('product_showcase.subtitle')} />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -38,7 +65,7 @@ const CollectionsPage = () => {
           className="flex justify-center flex-wrap gap-4 mb-12"
         >
           <button
-            onClick={() => setActiveCategory('all')}
+            onClick={() => handleSelect('all')}
             className={`px-6 py-2 uppercase text-sm font-bold tracking-wide-sm border border-accent-gold transition-all duration-300
                         ${activeCategory === 'all' ? 'bg-accent-gold text-primary-bg' : 'text-accent-gold hover:bg-accent-gold hover:text-primary-bg'}`}
           >
@@ -48,7 +75,7 @@ const CollectionsPage = () => {
           {collections.map((collection) => (
             <button
               key={collection.id}
-              onClick={() => setActiveCategory(collection.id)}
+              onClick={() => handleSelect(collection.id)}
               className={`px-6 py-2 uppercase text-sm font-bold tracking-wide-sm border border-text-muted transition-all duration-300
                           ${activeCategory === collection.id ? 'bg-secondary-bg text-accent-gold border-accent-gold' : 'text-text-muted hover:text-text-light hover:border-text-light'}`}
             >
@@ -57,17 +84,8 @@ const CollectionsPage = () => {
           ))}
         </motion.div>
 
-        {/*
-          DÜZƏLİŞ: Əvvəlki kodda burada <AnimatedSection> (whileInView + viewport once:true)
-          istifadə olunurdu. Kateqoriya dəyişəndə komponent yenidən mount olunmadığı üçün
-          (React Router eyni instance-ı saxlayır), scroll mövqeyi səhv olanda bu grid
-          "once" şərtini heç vaxt keçə bilmirdi və opacity:0 halında qalıb qara/boş ekran
-          kimi görünürdü. İndi isə key={activeCategory} sayəsində hər kateqoriya
-          dəyişəndə grid təzədən mount olunur və heç bir scroll-a bağlı gizli animasiya
-          şərti olmadan birbaşa görünür.
-        */}
         <div
-          key={activeCategory}
+          key={`${mode}-${activeCategory}`}
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
         >
           {filteredProducts.length > 0 ? (
@@ -86,4 +104,3 @@ const CollectionsPage = () => {
 };
 
 export default CollectionsPage;
-

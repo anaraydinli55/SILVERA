@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Heart, ShoppingCart } from 'lucide-react';
 import Button from './Button'; // Button bileşeninizin yolu
-import Carousel from '../ui/Carousel'; // Carousel bileşeninizin yolu
+import Carousel from '../ui/Carousel';
+import { getRoutePath, useLang } from '../../utils/routes';
 
 const ProductCard = ({ product, className = '' }) => {
   const { t } = useTranslation();
+  const lang = useLang();
 
   // Placeholder functions for cart/wishlist
   const handleAddToCart = (e) => {
@@ -35,7 +37,7 @@ const ProductCard = ({ product, className = '' }) => {
       transition={{ duration: 0.6 }}
     >
       {/* ProductCard'ın tamamını tıklanabilir hale getiren Link */}
-      <Link to={`/product/${product.id}`} className="block">
+      <Link to={getRoutePath('product', lang, product.id)} className="block">
         <div className="relative overflow-hidden w-full h-72"> {/* Karusel için sabit yükseklik */}
           {/* Carousel bileşenini buraya entegre ediyoruz */}
           <Carousel images={product.images} className="w-full h-full" /> 

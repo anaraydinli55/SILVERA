@@ -9,9 +9,11 @@ import Button from '../components/common/Button';
 import AnimatedSection from '../components/common/AnimatedSection';
 import { useWishlist } from '../contexts/WishlistContext';
 import { useCart } from '../contexts/CartContext';
+import { getRoutePath, useLang } from '../utils/routes';
 
 const WishlistPage = () => {
   const { t } = useTranslation();
+  const lang = useLang();
   const { wishlistItems, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
 
@@ -31,7 +33,7 @@ const WishlistPage = () => {
           className="text-center"
         >
           <p className="text-2xl text-text-muted mb-8">{t('wishlist.empty_wishlist')}</p>
-          <Button as={Link} to="/collections" variant="primary" className="px-8 py-3 text-lg">
+          <Button as={Link} to={getRoutePath('collections', lang)} variant="primary" className="px-8 py-3 text-lg">
             {t('cart.continue_shopping')}
           </Button>
         </motion.div>
@@ -54,7 +56,7 @@ const WishlistPage = () => {
               className="group relative bg-secondary-bg border border-secondary-bg overflow-hidden
                          hover:shadow-2xl hover:border-accent-gold transition-all duration-500 ease-in-out"
             >
-              <Link to={`/product/${item.id}`} className="block">
+              <Link to={getRoutePath('product', lang, item.id)} className="block">
                 <div className="relative overflow-hidden">
                   <img
                     src={item.imageUrl}

@@ -1,13 +1,14 @@
 # SILVERA
 
-> Premium 925 sterling silver jewelry store based in Baku, Azerbaijan. Handcrafted pieces by Italian and Thai artisans with delivery across Baku and all regions of Azerbaijan.
+> Premium 925 sterling silver jewelry store based in Baku, Azerbaijan. Available in Azerbaijani (default), English (/en), and Russian (/ru).
 
 ## Brand & Quality
 - **Brand Name:** SILVERA
 - **Material:** Certified 925 Sterling Silver (with official 925 hallmark)
 - **Craftsmanship:** Handcrafted by Italian and Thai jewelers
-- **Languages:** Azerbaijani (default), English, Russian
-- **Website:** https://silvera-az.site
+- **Website (AZ):** https://silvera-az.site/
+- **Website (EN):** https://silvera-az.site/en
+- **Website (RU):** https://silvera-az.site/ru
 - **WhatsApp Orders & Support:** +994554828424
 - **Email:** info@silvera.com
 
@@ -16,48 +17,48 @@
 - **Azerbaijan Regions:** 3-5 business days via post or special cargo
 - **Shipping Fee:** 5 AZN standard rate
 - **Payment Methods:** Cash on delivery, card-to-card transfer, or online bank card
-- **Returns & Exchanges:** Accepted for unused items in original packaging in case of manufacturing defects
 
-## Key Pages
-- [Home](https://silvera-az.site/)
-- [All Collections](https://silvera-az.site/collections)
-- [About SILVERA](https://silvera-az.site/about)
-- [FAQ](https://silvera-az.site/faq)
-- [Shipping & Returns](https://silvera-az.site/shipping-returns)
-- [Contact](https://silvera-az.site/contact)
+## Key Pages (AZ / EN / RU)
+- Home: https://silvera-az.site/ | https://silvera-az.site/en | https://silvera-az.site/ru
+- Collections: https://silvera-az.site/kolleksiyalar | https://silvera-az.site/en/collections | https://silvera-az.site/ru/kollektsii
+- Best Sellers: https://silvera-az.site/en-cox-satilanlar | https://silvera-az.site/en/best-sellers | https://silvera-az.site/ru/khity-prodazh
+- New Arrivals: https://silvera-az.site/yeni-gelenler | https://silvera-az.site/en/new-arrivals | https://silvera-az.site/ru/novinki
+- FAQ: https://silvera-az.site/suallar | https://silvera-az.site/en/faq | https://silvera-az.site/ru/voprosy
+- About: https://silvera-az.site/haqqimizda | https://silvera-az.site/en/about | https://silvera-az.site/ru/o-nas
+- Contact: https://silvera-az.site/elaqe | https://silvera-az.site/en/contact | https://silvera-az.site/ru/kontakty
 
 ## Collections
-- [Rings](https://silvera-az.site/collections/rings): Discover our exquisite collection of sterling silver rings, from delicate bands to statement pieces.
-- [Necklaces](https://silvera-az.site/collections/necklaces): Adorn your neckline with our stunning silver necklaces, crafted for every style.
-- [Bracelets](https://silvera-az.site/collections/bracelets): Elegant and timeless silver bracelets, designed to grace your wrist with beauty.
-- [Earrings](https://silvera-az.site/collections/earrings): Find the perfect pair of silver earrings, from subtle studs to dazzling drops.
-- [Broochs](https://silvera-az.site/collections/broochs): Find the perfect pair of silver broochs, from subtle studs to dazzling drops.
+- Rings: https://silvera-az.site/kolleksiyalar/uzukler | https://silvera-az.site/en/collections/rings | https://silvera-az.site/ru/kollektsii/koltsa
+- Necklaces: https://silvera-az.site/kolleksiyalar/boyunbagilar | https://silvera-az.site/en/collections/necklaces | https://silvera-az.site/ru/kollektsii/ozherelya
+- Bracelets: https://silvera-az.site/kolleksiyalar/bilerzikler | https://silvera-az.site/en/collections/bracelets | https://silvera-az.site/ru/kollektsii/braslety
+- Earrings: https://silvera-az.site/kolleksiyalar/sirgalar | https://silvera-az.site/en/collections/earrings | https://silvera-az.site/ru/kollektsii/sergi
+- Broochs: https://silvera-az.site/kolleksiyalar/broslar | https://silvera-az.site/en/collections/broochs | https://silvera-az.site/ru/kollektsii/broshi
 
 ## Product Catalog (20 Items)
-- [Eternal Embrace Gümüş Üzük](https://silvera-az.site/product/silver_ring_eternity) — 189.99 AZN | Category: Rings | Material: 925 Sterling Silver, Cubic Zirconia
-- [Ametist Daşlı Üzük](https://silvera-az.site/product/amethyst_uzuk_eternity) — 179.99 AZN | Category: Rings | Material: 925 Sterling Silver, Cubic Zirconia
-- [Sitrin Rubin Daşlı Üzük](https://silvera-az.site/product/silver_ring_classic_band) — 175 AZN | Category: Rings | Material: 925 Sterling Silver
-- [Əjdaha Üzük](https://silvera-az.site/product/silver_ring_classic_band_1) — 595 AZN | Category: Rings | Material: 925 Sterling Silver
-- [Kəpənək Üzük](https://silvera-az.site/product/silver_ring_classic_band_2) — 225 AZN | Category: Rings | Material: 925 Sterling Silver
-- [Emerald Daşlı Üzük](https://silvera-az.site/product/emerald_uzuk_eternity) — 189.99 AZN | Category: Rings | Material: 925 Sterling Silver, Cubic Zirconia
-- [Paxlava Üzük Multi Daşlı](https://silvera-az.site/product/paxlava_uzuk_multi) — 329.99 AZN | Category: Rings | Material: 925 Sterling Silver, Cubic Zirconia
-- [Safir Daşlı Üzük](https://silvera-az.site/product/sapphire_ring_classic_band) — 225 AZN | Category: Rings | Material: 925 Sterling Silver
-- [2 Barmaq Üzük](https://silvera-az.site/product/iki_uzuk_multi_dashli) — 225 AZN | Category: Rings | Material: 925 Sterling Silver
-- [Celestial Dewdrop Necklace](https://silvera-az.site/product/silver_necklace_celestial) — 129 AZN | Category: Necklaces | Material: 925 Sterling Silver, Swarovski Crystal
-- [Geometric Cube Boyunbağı](https://silvera-az.site/product/silver_necklace_geometric) — 495 AZN | Category: Necklaces | Material: 925 Sterling Silver
-- [Multidaşlı Ulduz Boyunbağı](https://silvera-az.site/product/ulduz_multidashli_kolye) — 469 AZN | Category: Necklaces | Material: 925 Sterling Silver
-- [Əjdaha Cuff Bilərzik](https://silvera-az.site/product/silver_bracelet_serenity) — 1149.5 AZN | Category: Bracelets | Material: 925 Sterling Silver
-- [Delicate Beaded Biləklik](https://silvera-az.site/product/silver_bracelet_beaded) — 999 AZN | Category: Bracelets | Material: 925 Sterling Silver
-- [Tovuz Quşu Broş](https://silvera-az.site/product/silver_brooch_peacock) — 319.5 AZN | Category: Broochs | Material: 925 Sterling Silver
-- [Qu Quşu Broş](https://silvera-az.site/product/silver_elegant_swan) — 289.5 AZN | Category: Broochs | Material: 925 Sterling Silver
-- [Çiçək Mirvari Broş](https://silvera-az.site/product/silver_flower_brooch) — 249.5 AZN | Category: Broochs | Material: 925 Sterling Silver
-- [Starlight Drop Earrings](https://silvera-az.site/product/silver_earrings_starlight) — 225 AZN | Category: Earrings | Material: 925 Sterling Silver
-- [Aquamarine Rose-Quartz Sırğa](https://silvera-az.site/product/Aquamarine_Rose_Quartz) — 255 AZN | Category: Earrings | Material: 925 Sterling Silver
-- [Sleek Silver Hoop Sırğa](https://silvera-az.site/product/silver_earrings_hoops) — 355 AZN | Category: Earrings | Material: 925 Sterling Silver
+- [Eternal Embrace Gümüş Üzük](https://silvera-az.site/mehsul/silver_ring_eternity) — 189.99 AZN | Rings | 925 Sterling Silver, Cubic Zirconia
+- [Ametist Daşlı Üzük](https://silvera-az.site/mehsul/amethyst_uzuk_eternity) — 179.99 AZN | Rings | 925 Sterling Silver, Cubic Zirconia
+- [Sitrin Rubin Daşlı Üzük](https://silvera-az.site/mehsul/silver_ring_classic_band) — 175 AZN | Rings | 925 Sterling Silver
+- [Əjdaha Üzük](https://silvera-az.site/mehsul/silver_ring_classic_band_1) — 595 AZN | Rings | 925 Sterling Silver
+- [Kəpənək Üzük](https://silvera-az.site/mehsul/silver_ring_classic_band_2) — 225 AZN | Rings | 925 Sterling Silver
+- [Emerald Daşlı Üzük](https://silvera-az.site/mehsul/emerald_uzuk_eternity) — 189.99 AZN | Rings | 925 Sterling Silver, Cubic Zirconia
+- [Paxlava Üzük Multi Daşlı](https://silvera-az.site/mehsul/paxlava_uzuk_multi) — 329.99 AZN | Rings | 925 Sterling Silver, Cubic Zirconia
+- [Safir Daşlı Üzük](https://silvera-az.site/mehsul/sapphire_ring_classic_band) — 225 AZN | Rings | 925 Sterling Silver
+- [2 Barmaq Üzük](https://silvera-az.site/mehsul/iki_uzuk_multi_dashli) — 225 AZN | Rings | 925 Sterling Silver
+- [Celestial Dewdrop Necklace](https://silvera-az.site/mehsul/silver_necklace_celestial) — 129 AZN | Necklaces | 925 Sterling Silver, Swarovski Crystal
+- [Geometric Cube Boyunbağı](https://silvera-az.site/mehsul/silver_necklace_geometric) — 495 AZN | Necklaces | 925 Sterling Silver
+- [Multidaşlı Ulduz Boyunbağı](https://silvera-az.site/mehsul/ulduz_multidashli_kolye) — 469 AZN | Necklaces | 925 Sterling Silver
+- [Əjdaha Cuff Bilərzik](https://silvera-az.site/mehsul/silver_bracelet_serenity) — 1149.5 AZN | Bracelets | 925 Sterling Silver
+- [Delicate Beaded Biləklik](https://silvera-az.site/mehsul/silver_bracelet_beaded) — 999 AZN | Bracelets | 925 Sterling Silver
+- [Tovuz Quşu Broş](https://silvera-az.site/mehsul/silver_brooch_peacock) — 319.5 AZN | Broochs | 925 Sterling Silver
+- [Qu Quşu Broş](https://silvera-az.site/mehsul/silver_elegant_swan) — 289.5 AZN | Broochs | 925 Sterling Silver
+- [Çiçək Mirvari Broş](https://silvera-az.site/mehsul/silver_flower_brooch) — 249.5 AZN | Broochs | 925 Sterling Silver
+- [Starlight Drop Earrings](https://silvera-az.site/mehsul/silver_earrings_starlight) — 225 AZN | Earrings | 925 Sterling Silver
+- [Aquamarine Rose-Quartz Sırğa](https://silvera-az.site/mehsul/Aquamarine_Rose_Quartz) — 255 AZN | Earrings | 925 Sterling Silver
+- [Sleek Silver Hoop Sırğa](https://silvera-az.site/mehsul/silver_earrings_hoops) — 355 AZN | Earrings | 925 Sterling Silver
 
 ## Frequently Asked Questions (FAQ)
 - **Gümüşlərinizin təmizliyi (əyarı) nə qədərdir?** Bütün məhsullar rəsmi 925 əyar damğalı sterling gümüşündən hazırlanır.
 - **Məhsullar harada hazırlanır?** İtalyan və Tayland zərgərlərinin əl işidir.
 - **Çatdırılma neçə gün çəkir?** Bakı daxilində 1-2 iş günü, digər bölgələrə 3-5 iş günü.
-- **Geri qaytarma mümkündürmü?** İstehsal qüsuru olduqda istifadə olunmamış və orijinal qablaşdırmada məhsullar dəyişdirilir və ya qaytarılır.
+- **Geri qaytarma mümkündürmü?** İru olduqda istifadə olunmamış və orijinal qablaşdırmada məhsullar dəyişdirilir və ya qaytarılır.
 - **Ödəniş üsulları hansılardır?** Qapıda nağd, kartdan karta köçürmə və onlayn bank kartı.

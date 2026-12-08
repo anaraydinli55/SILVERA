@@ -7,23 +7,28 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import Button from './Button'; // Button bileşeninizin yolu
 import Carousel from '../ui/Carousel';
 import { getRoutePath, useLang } from '../../utils/routes';
+import { useCart } from '../../contexts/CartContext';
+import { useWishlist } from '../../contexts/WishlistContext';
 
 const ProductCard = ({ product, className = '' }) => {
   const { t } = useTranslation();
   const lang = useLang();
+  const { addToCart } = useCart();
+  const { addToWishlist, isInWishlist } = useWishlist();
+  const wishlisted = isInWishlist(product.id);
 
   // Placeholder functions for cart/wishlist
   const handleAddToCart = (e) => {
     e.preventDefault(); // Link'in çalışmasını engelle
     e.stopPropagation(); // Link'in event bubble'ını durdur
-    console.log(`Added ${product.name} to cart`);
+    addToCart(product, 1);
     // Sepet Context'i ile entegre edin
   };
 
   const handleAddToWishlist = (e) => {
     e.preventDefault(); // Link'in çalışmasını engelle
     e.stopPropagation(); // Link'in event bubble'ını durdur
-    console.log(`Added ${product.name} to wishlist`);
+    addToWishlist(product);
     // Favoriler Context'i ile entegre edin
   };
 
@@ -48,7 +53,7 @@ const ProductCard = ({ product, className = '' }) => {
               <ShoppingCart size={18} className="mr-2" /> {t('product_detail.add_to_cart')}
             </Button>
             <Button onClick={handleAddToWishlist} variant="secondary" className="mx-2 p-3">
-              <Heart size={18} />
+              <Heart size={18} className={wishlisted ? 'fill-current text-accent-gold' : ''} />
             </Button>
           </div>
         </div>

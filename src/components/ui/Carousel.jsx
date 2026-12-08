@@ -9,14 +9,16 @@ const Carousel = ({ images, className = '' }) => {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  const goToPrevious = () => {
+  const goToPrevious = (e) => {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
     setDirection(-1);
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? images.length - 1 : prevIndex - 1
     );
   };
 
-  const goToNext = () => {
+  const goToNext = (e) => {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
     setDirection(1);
     setCurrentIndex((prevIndex) =>
       prevIndex === images.length - 1 ? 0 : prevIndex + 1
@@ -56,7 +58,8 @@ const Carousel = ({ images, className = '' }) => {
   }, [currentIndex, images, isMuted]); // isMuted state'i de bağımlılık olarak eklendi
 
   // Ses ikonuna tıklandığında muted durumunu değiştiren fonksiyon
-  const toggleMute = () => {
+  const toggleMute = (e) => {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
     if (videoRef.current) {
       videoRef.current.muted = !videoRef.current.muted;
       setIsMuted(videoRef.current.muted);
@@ -96,7 +99,7 @@ const Carousel = ({ images, className = '' }) => {
   }
 
   return (
-    <div className={`relative overflow-hidden ${className}`}> {/* className buraya uygulandı */}
+    <div className={`relative overflow-hidden bg-[#0B111F] rounded-lg ${className}`}> {/* className buraya uygulandı */}
       <AnimatePresence initial={false} mode="wait" custom={direction}>
         {isVideo ? (
           <motion.video
@@ -112,7 +115,7 @@ const Carousel = ({ images, className = '' }) => {
               x: { type: "spring", stiffness: 300, damping: 30 },
               opacity: { duration: 0.2 }
             }}
-            className="absolute inset-0 w-full h-full object-cover" // Kapsayıcı div'i doldur
+            className="absolute inset-0 w-full h-full object-contain" // Kapsayıcı div'i doldur
             controls={false}
             autoPlay={true}
             muted={isMuted}
@@ -137,7 +140,7 @@ const Carousel = ({ images, className = '' }) => {
               x: { type: "spring", stiffness: 300, damping: 30 },
               opacity: { duration: 0.2 }
             }}
-            className="absolute inset-0 w-full h-full object-cover" // Kapsayıcı div'i doldur
+            className="absolute inset-0 w-full h-full object-contain" // Kapsayıcı div'i doldur
           />
         )}
       </AnimatePresence>
@@ -179,7 +182,7 @@ const Carousel = ({ images, className = '' }) => {
         {images.map((_, index) => (
           <button
             key={index}
-            onClick={() => { setDirection(index > currentIndex ? 1 : -1); setCurrentIndex(index); }} // Noktalara tıklarken de yönü ayarla
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); setDirection(index > currentIndex ? 1 : -1); setCurrentIndex(index); }} // Noktalara tıklarken de yönü ayarla
             className={`w-2 h-2 rounded-full ${
               currentIndex === index ? 'bg-accent-gold' : 'bg-text-muted opacity-50'
             } transition-colors duration-300`}

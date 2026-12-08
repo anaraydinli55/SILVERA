@@ -17,8 +17,8 @@ const CartPage = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-24 pb-12">
-        <SectionHeading title={t('cart.shopping_cart')} subtitle={t('common.total')} />
+      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-28 pb-12">
+        <SectionHeading title={t('cart.shopping_cart')} subtitle={t('cart.subtitle', 'Səbətinizdəki məhsullar')} />
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}

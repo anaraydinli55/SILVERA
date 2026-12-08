@@ -50,7 +50,7 @@ const ProductDetailPage = () => {
 
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
   const prefilledWhatsAppMessage = encodeURIComponent(`${t('contact_page.whatsapp_message_prefill')} - ${product.name} (${product.id})`);
-  const whatsappLink = `https://wa.me/YOUR_WHATSAPP_NUMBER?text=${prefilledWhatsAppMessage}`; // Replace YOUR_WHATSAPP_NUMBER
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${prefilledWhatsAppMessage}`; // Replace YOUR_WHATSAPP_NUMBER
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
@@ -63,7 +63,7 @@ const ProductDetailPage = () => {
   const isProductInWishlist = isInWishlist(product.id);
 
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
         {/* Product Details Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">

@@ -97,7 +97,8 @@
     "your_name": "Ваше имя",
     "your_email": "Ваш Email",
     "your_message": "Ваше сообщение",
-    "whatsapp_message_prefill": "Здравствуйте, я хотел(а) бы узнать информацию о продукции SILVERA."
+    "whatsapp_message_prefill": "Здравствуйте, я хотел(а) бы узнать информацию о продукции SILVERA.",
+    "message_sent_success": "Ваше сообщение отправлено! Мы скоро свяжемся с вами."
   },
   "product_detail": {
     "add_to_cart": "Добавить в корзину",
@@ -115,12 +116,15 @@
     "continue_shopping": "Продолжить покупки",
     "subtotal": "Промежуточный итог:",
     "checkout": "Оформить заказ",
-    "remove": "Удалить"
+    "remove": "Удалить",
+    "subtitle": "Ваши покупки"
   },
   "wishlist": {
     "your_wishlist": "Ваш список избранного",
     "empty_wishlist": "Ваш список избранного пуст.",
-    "add_to_cart": "Добавить в корзину"
+    "add_to_cart": "Добавить в корзину",
+    "subtitle": "Ваш выбор",
+    "added_to_wishlist": "В избранном"
   },
   "checkout": {
     "title": "Оформить Заказ",
@@ -148,7 +152,8 @@
     "quantity": "Количество",
     "update": "Обновить",
     "total": "Итого",
-    "error_message": "Произошла ошибка. Пожалуйста, попробуйте еще раз."
+    "error_message": "Произошла ошибка. Пожалуйста, попробуйте еще раз.",
+    "contact_us_subtitle": "Свяжитесь с нами по любым вопросам"
   },
   "not_found": {
     "title": "Страница не найдена",

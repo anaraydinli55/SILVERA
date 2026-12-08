@@ -24,8 +24,8 @@ const WishlistPage = () => {
 
   if (wishlistItems.length === 0) {
     return (
-      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-24 pb-12">
-        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('common.total')} />
+      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-28 pb-12">
+        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('wishlist.subtitle', 'Seçdikləriniz')} />
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}

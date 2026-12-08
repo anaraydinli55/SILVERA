@@ -34,7 +34,7 @@ const ContactPage = () => {
   const whatsappLink = `https://wa.me/+994554828424?text=${prefilledWhatsAppMessage}`; // Replace with your actual WhatsApp number
 
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
         <SectionHeading title={t('contact_page.title')} subtitle={t('common.contact_us_subtitle')} /> {/* Add common.contact_us_subtitle */}
 

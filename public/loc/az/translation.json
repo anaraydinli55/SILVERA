@@ -100,7 +100,8 @@
     "your_name": "Adınız",
     "your_email": "Emailiniz",
     "your_message": "Mesajınız",
-    "whatsapp_message_prefill": "Salam, SILVERA məhsulları haqqında məlumat almaq istəyirəm."
+    "whatsapp_message_prefill": "Salam, SILVERA məhsulları haqqında məlumat almaq istəyirəm.",
+    "message_sent_success": "Mesajınız göndərildi! Tezliklə sizinlə əlaqə saxlayacağıq."
   },
   "product_detail": {
     "add_to_cart": "Səbətə Əlavə Et",
@@ -118,12 +119,15 @@
     "continue_shopping": "Alış-verişə Davam Et",
     "subtotal": "Ara Cəm:",
     "checkout": "Sifarişi Tamamla",
-    "remove": "Sil"
+    "remove": "Sil",
+    "subtitle": "Səbətinizdəki məhsullar"
   },
   "wishlist": {
     "your_wishlist": "Sevimliləriniz",
     "empty_wishlist": "Sevimlilər siyahınız boşdur.",
-    "add_to_cart": "Səbətə Əlavə Et"
+    "add_to_cart": "Səbətə Əlavə Et",
+    "subtitle": "Seçdikləriniz",
+    "added_to_wishlist": "Sevimlilərdədir"
   },
   "checkout": {
     "title": "Sifarişi Tamamla",
@@ -151,7 +155,8 @@
     "quantity": "Miqdar",
     "update": "Yenilə",
     "total": "Cəm",
-    "error_message": "Bir xəta baş verdi. Zəhmət olmasa yenidən cəhd edin."
+    "error_message": "Bir xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.",
+    "contact_us_subtitle": "Suallarınız üçün bizimlə əlaqə saxlayın"
   },
   "not_found": {
     "title": "Səhifə Tapılmadı",

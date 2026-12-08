@@ -177,5 +177,8 @@
     "prompt": "Axtarmaq istədiyiniz məhsulun adını yuxarıdakı sahəyə daxil edin.",
     "no_results": "Uyğun məhsul tapılmadı.",
     "try_again": "Fərqli açar sözlərlə yenidən axtarmağı yoxlayın."
+  },
+  "collections": {
+    "title": "Bütün kateqoriyalar"
   }
 }

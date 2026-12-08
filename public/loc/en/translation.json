@@ -174,5 +174,8 @@
     "prompt": "Enter the product name you are looking for in the field above.",
     "no_results": "No matching products found.",
     "try_again": "Please try searching with different keywords."
+  },
+  "collections": {
+    "title": "All Categories"
   }
 }

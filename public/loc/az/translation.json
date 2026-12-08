@@ -26,11 +26,13 @@
   },
   "best_sellers": {
     "title": "Ən Çox Satılanlar",
-    "discover_more": "Daha Çox Kəşf Edin"
+    "discover_more": "Daha Çox Kəşf Edin",
+    "subtitle": "Ən çox bəyənilən gümüş modellər"
   },
   "new_arrivals": {
     "title": "Yeni Gələnlər",
-    "explore_latest": "Ən Yeniləri Kəşf Edin"
+    "explore_latest": "Ən Yeniləri Kəşf Edin",
+    "subtitle": "Kolleksiyamıza yeni əlavə olunanlar"
   },
   "brand_story": {
     "title": "SILVERA Hekayəsi",
@@ -111,7 +113,8 @@
     "material": "Material:",
     "dimensions": "Ölçülər:",
     "weight": "Çəki:",
-    "related_products": "Oxşar Məhsullar"
+    "related_products": "Oxşar Məhsullar",
+    "related_subtitle": "Bəyənə biləcəyiniz digər modellər"
   },
   "cart": {
     "shopping_cart": "Alış-veriş Səbəti",
@@ -123,7 +126,7 @@
     "subtitle": "Səbətinizdəki məhsullar"
   },
   "wishlist": {
-    "your_wishlist": "Sevimliləriniz",
+    "your_wishlist": "Sizin Sevimliləriniz",
     "empty_wishlist": "Sevimlilər siyahınız boşdur.",
     "add_to_cart": "Səbətə Əlavə Et",
     "subtitle": "Seçdikləriniz",
@@ -144,7 +147,8 @@
     "card_number": "Kart Nömrəsi",
     "expiration_date": "Bitmə Tarixi",
     "cvv": "CVV",
-    "place_order": "Sifarişi Yerləşdir"
+    "place_order": "Sifarişi Yerləşdir",
+    "subtitle": "Sifariş və çatdırılma məlumatları"
   },
   "common": {
     "no_products_found": "Bu kateqoriyada məhsul tapılmadı.",

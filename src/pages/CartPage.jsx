@@ -35,9 +35,9 @@ const CartPage = () => {
   }
 
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
-        <SectionHeading title={t('cart.shopping_cart')} subtitle={t('common.total')} />
+        <SectionHeading title={t('cart.shopping_cart')} subtitle={t('cart.subtitle', 'Səbətinizdəki məhsullar')} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-12">
           {/* Cart Items */}
@@ -57,7 +57,7 @@ const CartPage = () => {
                 className="flex items-center border-b border-gray-700 py-6 last:border-b-0"
               >
                 <Link to={getRoutePath('product', lang, item.id)} className="flex-shrink-0 w-24 h-24 overflow-hidden rounded-md border border-gray-600">
-                  <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover object-center" />
+                  <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain bg-[#0B111F]" />
                 </Link>
                 <div className="ml-6 flex-grow">
                   <Link to={getRoutePath('product', lang, item.id)} className="text-xl font-heading text-text-light hover:text-accent-gold transition-colors duration-300 block mb-2">

@@ -100,7 +100,7 @@ const HomePage = () => {
                 <img
                   src={collection.imageUrl}
                   alt={collection.name}
-                  className="w-full h-80 object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                  className="w-full h-80 object-contain bg-[#0B111F] transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex items-center justify-center p-4">
                   <Link to={getRoutePath('collection', lang, collection.id)} className="text-center">
@@ -121,7 +121,7 @@ const HomePage = () => {
       {/* 3. Best Sellers section */}
       <AnimatedSection className="py-20 bg-secondary-bg">
         <div className="container mx-auto px-4">
-          <SectionHeading title={t('best_sellers.title')} subtitle={t('common.total')} />
+          <SectionHeading title={t('best_sellers.title')} subtitle={t('best_sellers.subtitle', 'Ən çox bəyənilən modellər')} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {bestSellers.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -138,7 +138,7 @@ const HomePage = () => {
       {/* 4. New Arrivals section */}
       <AnimatedSection className="py-20 bg-primary-bg">
         <div className="container mx-auto px-4">
-          <SectionHeading title={t('new_arrivals.title')} subtitle={t('common.total')} />
+          <SectionHeading title={t('new_arrivals.title')} subtitle={t('new_arrivals.subtitle', 'Yeni əlavə olunanlar')} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {newArrivals.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -201,7 +201,7 @@ const HomePage = () => {
               transition={{ duration: 0.8 }}
               className="relative group overflow-hidden"
             >
-              <img src="/images/showcase-ring.webp" alt="Showcase Ring" className="w-full h-96 object-cover object-center" />
+              <img src="/images/showcase-ring.webp" alt="Showcase Ring" className="w-full h-96 object-contain bg-[#0B111F]" />
               <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <h3 className="text-4xl font-heading text-text-light mb-4">Elegant Halo Ring</h3>
                 <p className="text-text-muted mb-6">Timeless design with brilliant sparkle.</p>
@@ -218,7 +218,7 @@ const HomePage = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative group overflow-hidden"
               >
-                <img src="/images/showcase-necklace.webp" alt="Showcase Necklace" className="w-full h-80 object-cover object-center" />
+                <img src="/images/showcase-necklace.webp" alt="Showcase Necklace" className="w-full h-80 object-contain bg-[#0B111F]" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Minimalist Pendant</h3>
                   <Button variant="secondary" as={Link} to={getRoutePath('product', lang, 'silver_necklace_celestial')}>
@@ -233,7 +233,7 @@ const HomePage = () => {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="relative group overflow-hidden"
               >
-                <img src="/images/showcase-earrings.webp" alt="Showcase Earrings" className="w-full h-80 object-cover object-center" />
+                <img src="/images/showcase-earrings.webp" alt="Showcase Earrings" className="w-full h-80 object-contain bg-[#0B111F]" />
                 <div className="absolute inset-0 bg-primary-bg bg-opacity-40 flex flex-col items-center justify-center text-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <h3 className="text-3xl font-heading text-text-light mb-3">Dazzling Studs</h3>
                   <Button variant="secondary" as={Link} to={getRoutePath('product', lang, 'silver_earrings_starlight')}>
@@ -298,7 +298,7 @@ const HomePage = () => {
           >
             <SectionHeading
               title={t('trust_quality.title')}
-              subtitle={t('common.total')}
+              subtitle={t('testimonials.subtitle', '')}
               className="!text-left lg:!text-left !mb-8"
             />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">

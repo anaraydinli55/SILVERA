@@ -69,8 +69,8 @@ const CheckoutPage = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-24 pb-12">
-        <SectionHeading title={t('checkout.title')} subtitle={t('common.total')} />
+      <div className="bg-primary-bg min-h-screen flex flex-col items-center justify-center pt-28 pb-12">
+        <SectionHeading title={t('checkout.title')} subtitle={t('checkout.subtitle', 'Sifariş məlumatları')} />
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -87,9 +87,9 @@ const CheckoutPage = () => {
   }
 
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
-        <SectionHeading title={t('checkout.title')} subtitle={t('common.total')} />
+        <SectionHeading title={t('checkout.title')} subtitle={t('checkout.subtitle', 'Sifariş məlumatları')} />
 
         <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
           {/* Shipping Address */}

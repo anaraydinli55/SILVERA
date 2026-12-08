@@ -175,7 +175,7 @@ const ProductDetailPage = () => {
         {/* Related Products Section */}
         {relatedProducts.length > 0 && (
           <AnimatedSection className="mt-20 py-12 bg-secondary-bg rounded-lg">
-            <SectionHeading title={t('product_detail.related_products')} subtitle={t('common.total')} className="!mb-10" />
+            <SectionHeading title={t('product_detail.related_products')} subtitle={t('product_detail.related_subtitle', 'Oxşar modellər')} className="!mb-10" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-4">
               {relatedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />

@@ -42,9 +42,9 @@ const WishlistPage = () => {
   }
 
   return (
-    <div className="bg-primary-bg min-h-screen pt-24 pb-12">
+    <div className="bg-primary-bg min-h-screen pt-28 pb-12">
       <div className="container mx-auto px-4">
-        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('common.total')} />
+        <SectionHeading title={t('wishlist.your_wishlist')} subtitle={t('wishlist.subtitle', 'Seçdikləriniz')} />
 
         <AnimatedSection className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-12">
           {wishlistItems.map((item) => (
@@ -61,7 +61,7 @@ const WishlistPage = () => {
                   <img
                     src={item.imageUrl}
                     alt={item.name}
-                    className="w-full h-72 object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                    className="w-full h-72 object-contain bg-[#0B111F] transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
                   />
                   <div className="absolute inset-0 bg-primary-bg bg-opacity-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <Button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleMoveToCart(item); }} variant="primary" className="mx-2">

@@ -25,11 +25,13 @@
   },
   "best_sellers": {
     "title": "Best Sellers",
-    "discover_more": "Discover More"
+    "discover_more": "Discover More",
+    "subtitle": "Most loved silver pieces"
   },
   "new_arrivals": {
     "title": "New Arrivals",
-    "explore_latest": "Explore the Latest"
+    "explore_latest": "Explore the Latest",
+    "subtitle": "Latest additions to our collection"
   },
   "brand_story": {
     "title": "The SILVERA Story",
@@ -108,7 +110,8 @@
     "material": "Material:",
     "dimensions": "Dimensions:",
     "weight": "Weight:",
-    "related_products": "Related Products"
+    "related_products": "Related Products",
+    "related_subtitle": "Other pieces you may like"
   },
   "cart": {
     "shopping_cart": "Shopping Cart",
@@ -141,7 +144,8 @@
     "card_number": "Card Number",
     "expiration_date": "Expiration Date",
     "cvv": "CVV",
-    "place_order": "Place Order"
+    "place_order": "Place Order",
+    "subtitle": "Order & delivery details"
   },
   "common": {
     "no_products_found": "No products found in this category.",

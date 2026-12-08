@@ -25,11 +25,13 @@
   },
   "best_sellers": {
     "title": "Бестселлеры",
-    "discover_more": "Узнать больше"
+    "discover_more": "Узнать больше",
+    "subtitle": "Самые популярные украшения"
   },
   "new_arrivals": {
     "title": "Новинки",
-    "explore_latest": "Исследуйте последние"
+    "explore_latest": "Исследуйте последние",
+    "subtitle": "Последние новинки коллекции"
   },
   "brand_story": {
     "title": "История SILVERA",
@@ -108,7 +110,8 @@
     "material": "Материал:",
     "dimensions": "Размеры:",
     "weight": "Вес:",
-    "related_products": "Похожие товары"
+    "related_products": "Похожие товары",
+    "related_subtitle": "Другие изделия, которые могут вам понравиться"
   },
   "cart": {
     "shopping_cart": "Корзина покупок",
@@ -120,7 +123,7 @@
     "subtitle": "Ваши покупки"
   },
   "wishlist": {
-    "your_wishlist": "Ваш список избранного",
+    "your_wishlist": "Ваше избранное",
     "empty_wishlist": "Ваш список избранного пуст.",
     "add_to_cart": "Добавить в корзину",
     "subtitle": "Ваш выбор",
@@ -141,7 +144,8 @@
     "card_number": "Номер карты",
     "expiration_date": "Срок действия",
     "cvv": "CVV",
-    "place_order": "Разместить заказ"
+    "place_order": "Разместить заказ",
+    "subtitle": "Детали заказа и доставки"
   },
   "common": {
     "no_products_found": "В этой категории товары не найдены.",
